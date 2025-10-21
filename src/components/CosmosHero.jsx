@@ -4,6 +4,8 @@ import { SplitText } from "gsap/all";
 import { useRef, useState, useEffect } from "react";
 import ScrollIndicator from "./ScrollIndicator";
 
+import ScrambledText from './ScrambledText';
+
 const CosmosHero = () => {
   const containerRef = useRef();
   const dynamicWordRef = useRef();
@@ -106,8 +108,22 @@ const CosmosHero = () => {
           {/* 副标题 */}
           <div className="max-w-2xl mb-6 md:mb-10">
             <p className="cosmos-subtitle text-lg md:text-xl lg:text-2xl text-gray-300 leading-relaxed">
-              EverAI integrates principles of linguistics and psychology to provide intelligent dialogue and long-term memory capabilities for LLM applications. It transforms AI from a mere tool into a genuine emotional companion while reducing Token costs by 80%.
+              {/*EverAI integrates principles of linguistics and psychology to provide intelligent dialogue and long-term memory capabilities for LLM applications. It transforms AI from a mere tool into a genuine emotional companion while reducing Token costs by 80%.*/}
             </p>
+            <ScrambledText
+              className="scrambled-text-demo w-full max-w-full p-0 !m-0"
+              radius={100}
+              duration={1.2}
+              speed={0.5}
+              scrambleChars=".:"
+              style={{
+                fontSize: "1.2rem",
+                lineHeight: "1.5",
+                color: "#fff",
+                textAlign: "center",
+              }}
+            >EverAI integrates principles of linguistics and psychology to provide intelligent dialogue and long-term memory capabilities for LLM applications. It transforms AI from a mere tool into a genuine emotional companion while reducing Token costs by 80%.
+            </ScrambledText>
           </div>
         </div>
 

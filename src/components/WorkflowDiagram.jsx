@@ -4,6 +4,8 @@ import { useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Points, PointMaterial } from '@react-three/drei';
 import * as THREE from 'three';
+import CurvedLoop from './CurvedLoop';
+
 
 const Stars = () => {
   const ref = useRef();
@@ -157,8 +159,8 @@ const WorkflowDiagram = () => {
       <div className="relative z-10 container mx-auto p-5 flex flex-col gap-10 items-center justify-center h-full w-full">
         {/* 标题 */}
         <div className="text-center mb-4 md:mb-8">
-          <h2 className="workflow-title text-4xl md:text-6xl lg:text-7xl text-gradient mb-6 leading-none">
-            对话分析引擎：让 AI 成为情感陪伴者
+          <h2 className="workflow-title text-4xl md:text-6xl text-gradient mb-6 leading-none">
+            对话分析引擎让 ✦ AI ✦ 成为情感陪伴者
           </h2>
           <p className="workflow-title text-center font-modern-negra text-lg md:text-xl text-gray-400 text-gradient">
             我们的对话分析引擎融合语言学与心理学原理，助力数字人实现更具温度的陪伴，从工具进阶为真正的情感陪伴者

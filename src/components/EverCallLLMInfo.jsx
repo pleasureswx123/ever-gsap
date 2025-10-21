@@ -1,6 +1,8 @@
-import React from "react";
+import React, {useRef} from "react";
 import LiquidEther from './LiquidEther';
-
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import BlurText from "./BlurText";
 
 import { cn } from "../lib/utils.js";
 
@@ -66,7 +68,7 @@ const Feature = ({title, specificPerformance, problemCrux, icon, index = 0}) => 
   return (
     <div
       className={cn(
-        "flex flex-col lg:border-r  py-10 relative group/feature border-neutral-800",
+        "feature-item flex flex-col lg:border-r  py-10 relative group/feature border-neutral-800",
         (index === 0 || index === 3) && "lg:border-l border-neutral-800",
         index < 3 && "lg:border-b border-neutral-800"
       )}
@@ -103,6 +105,32 @@ const Feature = ({title, specificPerformance, problemCrux, icon, index = 0}) => 
 
 
 export default function EverCallLLMInfo() {
+  const containerRef = useRef();
+
+  useGSAP(() => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: 'top top',
+        // toggleActions: 'play pause reverse pause',
+        pin: true,
+        scrub: true,
+        markers: true,
+      },
+    });
+    // 标题动画
+    tl.from('.workflow-title', {
+      // opacity: 0,
+      y: -200,
+      duration: 2,
+      ease: 'expo.out',
+    });
+
+  }, { scope: containerRef });
+  const handleAnimationComplete = () => {
+    console.log('Animation completed!');
+  };
+
   return (
     <div className="w-full h-dvh flex justify-center items-center relative">
       {/*在这里用three.js生成由一个由多个简单的长方形块组成的渐变的具有视觉冲击力的背景效果*/}
@@ -126,10 +154,19 @@ export default function EverCallLLMInfo() {
         />
       </div>
 
-      <div className="w-full">
-        <p className="text-center text-3xl text-foreground">
-          LLM直接进行角色扮演很出戏的情况
-        </p>
+      <div ref={containerRef} className="w-full">
+        <div className="flex justify-center items-center">
+          <BlurText
+            text="LLM直接进行角色扮演很出戏的情况"
+            delay={150}
+            animateBy="words"
+            direction="top"
+            onAnimationComplete={handleAnimationComplete}
+            className="text-center text-4xl"
+          />
+        </div>
+
+
         <FeaturesSectionWithHoverEffects/>
       </div>
     </div>
