@@ -1,6 +1,46 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { useRef } from 'react';
+import { useRef, useMemo } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { Points, PointMaterial } from '@react-three/drei';
+import * as THREE from 'three';
+
+const Stars = () => {
+  const ref = useRef();
+  const positions = useMemo(() => {
+    const n = 4000;
+    const arr = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      const r = Math.pow(Math.random(), 0.6) * 4.0 + 0.6;
+      const t = Math.random() * Math.PI * 2;
+      const p = Math.acos(2 * Math.random() - 1);
+      arr[i * 3] = r * Math.sin(p) * Math.cos(t);
+      arr[i * 3 + 1] = r * Math.sin(p) * Math.sin(t);
+      arr[i * 3 + 2] = r * Math.cos(p);
+    }
+    return arr;
+  }, []);
+  useFrame((_, delta) => {
+    if (ref.current) {
+      ref.current.rotation.y += delta * 0.06;
+      ref.current.rotation.x += delta * 0.02;
+    }
+  });
+  return (
+    <Points ref={ref} positions={positions} stride={3}>
+      <PointMaterial transparent color="#6dd1ff" size={0.014} sizeAttenuation depthWrite={false} blending={THREE.AdditiveBlending} />
+    </Points>
+  );
+};
+
+const BackgroundThree = () => (
+  <Canvas className="!absolute inset-0 -z-10 pointer-events-none" dpr={[1, 2]} camera={{ position: [0, 0, 2.8], fov: 60 }} gl={{ antialias: true }}>
+    <color attach="background" args={['#000']} />
+    <fog attach="fog" args={['#05050a', 2, 7]} />
+    <Stars />
+  </Canvas>
+);
+
 
 const WorkflowDiagram = () => {
   const containerRef = useRef();
@@ -68,7 +108,7 @@ const WorkflowDiagram = () => {
     tl.to('.workflow-node', {
       opacity: 1,
       scale: 1,
-      duration: 2,
+      duration: 5,
       stagger: 0.2,
       ease: 'expo.out',
     }, 'workflow');
@@ -94,7 +134,7 @@ const WorkflowDiagram = () => {
     gsap.to('.status-dot-green', {
       scale: 1.2,
       opacity: 0.6,
-      duration: 1,
+      duration: 2,
       repeat: -1,
       yoyo: true,
       ease: 'power1.inOut',
@@ -111,9 +151,10 @@ const WorkflowDiagram = () => {
     >
       {/* 噪点背景 */}
       <div className="noisy" />
-      {/**/}
+      {/*在这里增加一个用three生成的简单背景，让背景具有视觉上的冲击力*/}
+      <BackgroundThree />
 
-      <div className="relative z-10 container mx-auto p-5 flex flex-row items-center justify-center min-h-dvh">
+      <div className="relative z-10 container mx-auto p-5 flex flex-row items-center justify-center h-full w-full">
         {/* 标题 */}
         <div className="text-center mb-4 md:mb-8">
           <h2 className="workflow-title text-4xl md:text-6xl lg:text-7xl font-modern-negra text-gradient mb-6">
