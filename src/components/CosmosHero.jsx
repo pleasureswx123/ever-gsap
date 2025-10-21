@@ -1,0 +1,122 @@
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { SplitText } from "gsap/all";
+import { useRef, useState, useEffect } from "react";
+import ScrollIndicator from "./ScrollIndicator";
+
+const CosmosHero = () => {
+  const containerRef = useRef();
+  const dynamicWordRef = useRef();
+
+  // 动态词语列表 - 模仿 cosmos.so 的风格
+  const dynamicWords = [
+    "对话引擎",
+    "EverCall DialogEngine"
+  ];
+
+  const [currentWordIndex, setCurrentWordIndex] = useState(0);
+
+  // 处理动态词语轮换
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentWordIndex((prev) => (prev + 1) % dynamicWords.length);
+    }, 3000); // 每3秒切换一次
+
+    return () => clearInterval(interval);
+  }, []);
+
+  useGSAP(() => {
+    // 主标题动画
+    const titleSplit = new SplitText(".cosmos-title", {
+      type: "chars, words",
+    });
+
+    titleSplit.chars.forEach((char) => char.classList.add("text-gradient"));
+
+    gsap.from(titleSplit.chars, {
+      yPercent: 100,
+      opacity: 0,
+      duration: 1.2,
+      ease: "expo.out",
+      stagger: 0.04,
+    });
+
+    // 副标题动画
+    const subtitleSplit = new SplitText(".cosmos-subtitle", {
+      type: "lines",
+    });
+
+    gsap.from(subtitleSplit.lines, {
+      opacity: 0,
+      yPercent: 20,
+      duration: 1.2,
+      ease: "expo.out",
+      stagger: 0.1,
+      delay: 0.6,
+    });
+
+
+
+    // 动态词语淡入淡出动画
+    gsap.fromTo(
+      ".cosmos-dynamic-word",
+      {
+        opacity: 0,
+        yPercent: 20,
+      },
+      {
+        opacity: 1,
+        yPercent: 0,
+        duration: 0.8,
+        ease: "power2.inOut",
+      }
+    );
+  }, [currentWordIndex]);
+
+  return (
+    <>
+      <section
+        ref={containerRef}
+        id="evercall"
+        className="relative min-h-dvh w-full flex flex-col items-center justify-center overflow-hidden bg-black"
+      >
+        {/* 噪点背景 */}
+        <div className="noisy absolute inset-0" />
+
+        {/* 主容器 */}
+        <div className="relative z-10 container mx-auto px-5 flex flex-col items-center justify-center min-h-dvh text-center">
+          {/* 主标题 */}
+          <div className="mb-6 md:mb-8">
+            <h1 className="cosmos-title text-5xl md:text-7xl lg:text-8xl font-modern-negra leading-tight">
+              A dialog engine for evercall
+            </h1>
+          </div>
+
+          {/* 动态词语 */}
+          <div className="mb-8 md:mb-16 h-16 md:h-24 flex items-center justify-center">
+            <div
+              ref={dynamicWordRef}
+              className="cosmos-dynamic-word text-5xl md:text-7xl lg:text-8xl font-modern-negra text-yellow"
+              key={currentWordIndex}
+            >
+              {dynamicWords[currentWordIndex]}
+            </div>
+          </div>
+
+          {/* 副标题 */}
+          <div className="max-w-2xl mb-6 md:mb-10">
+            <p className="cosmos-subtitle text-lg md:text-xl lg:text-2xl text-gray-300 leading-relaxed">
+              EverAI integrates principles of linguistics and psychology to provide intelligent dialogue and long-term memory capabilities for LLM applications. It transforms AI from a mere tool into a genuine emotional companion while reducing Token costs by 80%.
+            </p>
+          </div>
+        </div>
+
+        {/* 滚动提示 */}
+        <ScrollIndicator text="Scroll to explore" delay={2} />
+
+      </section>
+    </>
+  );
+};
+
+export default CosmosHero;

@@ -1,20 +1,24 @@
 const navLinks = [
  {
-	id: "cocktails",
-	title: "Cocktails",
+	id: "evermem",
+	title: "home",
  },
- {
-	id: "about",
-	title: "About Us",
- },
- {
-	id: "work",
-	title: "The Art",
- },
- {
-	id: "contact",
-	title: "Contact",
- },
+	{
+		id: "intro",
+		title: "intro",
+	},
+	{
+		id: "evercall",
+		title: "EverCall",
+	},
+	{
+		id: "evermem",
+		title: "EverMem",
+	},
+	{
+		id: "doc",
+		title: "文档",
+	},
 ];
 
 const cocktailLists = [

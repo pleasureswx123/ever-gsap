@@ -1,125 +1,429 @@
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { SplitText } from "gsap/all";
-import { useRef } from "react";
-import { useMediaQuery } from "react-responsive";
+import { useRef, useEffect } from "react";
+import ScrollIndicator from "./ScrollIndicator.jsx";
+
+class Particle {
+	pos = {x: 0, y: 0}
+	vel = {x: 0, y: 0}
+	acc = {x: 0, y: 0}
+	target = {x: 0, y: 0}
+
+	closeEnoughTarget = 100
+	maxSpeed = 1.0
+	maxForce = 0.1
+	particleSize = 10
+	isKilled = false
+
+	startColor = {r: 0, g: 0, b: 0}
+	targetColor = {r: 0, g: 0, b: 0}
+	colorWeight = 0
+	colorBlendRate = 0.01
+
+	move() {
+		// Check if particle is close enough to its target to slow down
+		let proximityMult = 1
+		const distance = Math.sqrt(Math.pow(this.pos.x - this.target.x, 2) + Math.pow(this.pos.y - this.target.y, 2))
+
+		if (distance < this.closeEnoughTarget) {
+			proximityMult = distance / this.closeEnoughTarget
+		}
+
+		// Add force towards target
+		const towardsTarget = {
+			x: this.target.x - this.pos.x,
+			y: this.target.y - this.pos.y,
+		}
+
+		const magnitude = Math.sqrt(towardsTarget.x * towardsTarget.x + towardsTarget.y * towardsTarget.y)
+		if (magnitude > 0) {
+			towardsTarget.x = (towardsTarget.x / magnitude) * this.maxSpeed * proximityMult
+			towardsTarget.y = (towardsTarget.y / magnitude) * this.maxSpeed * proximityMult
+		}
+
+		const steer = {
+			x: towardsTarget.x - this.vel.x,
+			y: towardsTarget.y - this.vel.y,
+		}
+
+		const steerMagnitude = Math.sqrt(steer.x * steer.x + steer.y * steer.y)
+		if (steerMagnitude > 0) {
+			steer.x = (steer.x / steerMagnitude) * this.maxForce
+			steer.y = (steer.y / steerMagnitude) * this.maxForce
+		}
+
+		this.acc.x += steer.x
+		this.acc.y += steer.y
+
+		// Move particle
+		this.vel.x += this.acc.x
+		this.vel.y += this.acc.y
+		this.pos.x += this.vel.x
+		this.pos.y += this.vel.y
+		this.acc.x = 0
+		this.acc.y = 0
+	}
+
+	draw(ctx, drawAsPoints) {
+		// Blend towards target color
+		if (this.colorWeight < 1.0) {
+			this.colorWeight = Math.min(this.colorWeight + this.colorBlendRate, 1.0)
+		}
+
+		// Calculate current color
+		const currentColor = {
+			r: Math.round(this.startColor.r + (this.targetColor.r - this.startColor.r) * this.colorWeight),
+			g: Math.round(this.startColor.g + (this.targetColor.g - this.startColor.g) * this.colorWeight),
+			b: Math.round(this.startColor.b + (this.targetColor.b - this.startColor.b) * this.colorWeight),
+		}
+
+		if (drawAsPoints) {
+			ctx.fillStyle = `rgb(${currentColor.r}, ${currentColor.g}, ${currentColor.b})`
+			ctx.fillRect(this.pos.x, this.pos.y, 2, 2)
+		} else {
+			ctx.fillStyle = `rgb(${currentColor.r}, ${currentColor.g}, ${currentColor.b})`
+			ctx.beginPath()
+			ctx.arc(this.pos.x, this.pos.y, this.particleSize / 2, 0, Math.PI * 2)
+			ctx.fill()
+		}
+	}
+
+	kill(width, height) {
+		if (!this.isKilled) {
+			// Set target outside the scene
+			const randomPos = this.generateRandomPos(width / 2, height / 2, (width + height) / 2, width, height)
+			this.target.x = randomPos.x
+			this.target.y = randomPos.y
+
+			// Begin blending color to black
+			this.startColor = {
+				r: this.startColor.r + (this.targetColor.r - this.startColor.r) * this.colorWeight,
+				g: this.startColor.g + (this.targetColor.g - this.startColor.g) * this.colorWeight,
+				b: this.startColor.b + (this.targetColor.b - this.startColor.b) * this.colorWeight,
+			}
+			this.targetColor = {r: 0, g: 0, b: 0}
+			this.colorWeight = 0
+
+			this.isKilled = true
+		}
+	}
+
+	generateRandomPos(x, y, mag, maxWidth = 1000, maxHeight = 500) {
+		const randomX = Math.random() * maxWidth
+		const randomY = Math.random() * maxHeight
+
+		const direction = {
+			x: randomX - x,
+			y: randomY - y,
+		}
+
+		const magnitude = Math.sqrt(direction.x * direction.x + direction.y * direction.y)
+		if (magnitude > 0) {
+			direction.x = (direction.x / magnitude) * mag
+			direction.y = (direction.y / magnitude) * mag
+		}
+
+		return {
+			x: x + direction.x,
+			y: y + direction.y,
+		}
+	}
+}
 
 const Hero = () => {
- const videoRef = useRef();
- 
- const isMobile = useMediaQuery({ maxWidth: 767 });
- 
- useGSAP(() => {
-	const heroSplit = new SplitText(".title", {
-	 type: "chars, words",
-	});
-	
-	const paragraphSplit = new SplitText(".subtitle", {
-	 type: "lines",
-	});
-	
-	// Apply text-gradient class once before animating
-	heroSplit.chars.forEach((char) => char.classList.add("text-gradient"));
-	
-	gsap.from(heroSplit.chars, {
-	 yPercent: 100,
-	 duration: 1.8,
-	 ease: "expo.out",
-	 stagger: 0.06,
-	});
-	
-	gsap.from(paragraphSplit.lines, {
-	 opacity: 0,
-	 yPercent: 100,
-	 duration: 1.8,
-	 ease: "expo.out",
-	 stagger: 0.06,
-	 delay: 1,
-	});
-	
-	gsap
-	.timeline({
-	 scrollTrigger: {
-		trigger: "#hero",
-		start: "top top",
-		end: "bottom top",
-		scrub: true,
-	 },
-	})
-	.to(".right-leaf", { y: 200 }, 0)
-	.to(".left-leaf", { y: -200 }, 0)
-	.to(".arrow", { y: 100 }, 0);
-	
-	const startValue = isMobile ? "top 50%" : "center 60%";
-	const endValue = isMobile ? "120% top" : "bottom top";
-	
-	let tl = gsap.timeline({
-	 scrollTrigger: {
-		trigger: "video",
-		start: startValue,
-		end: endValue,
-		scrub: true,
-		pin: true,
-	 },
-	});
-	
-	videoRef.current.onloadedmetadata = () => {
-	 tl.to(videoRef.current, {
-		currentTime: videoRef.current.duration,
-	 });
-	};
- }, []);
- 
+	const words = ["HELLO EverCall", "DialogEngine", "BY Evercall"]
+
+	const canvasRef = useRef(null)
+	const containerRef = useRef(null)
+	const animationRef = useRef()
+	const particlesRef = useRef([])
+	const frameCountRef = useRef(0)
+	const wordIndexRef = useRef(0)
+	const mouseRef = useRef({x: 0, y: 0, isPressed: false, isRightClick: false})
+
+	const pixelSteps = 6
+	const drawAsPoints = true
+
+	const generateRandomPos = (x, y, mag) => {
+		const canvas = canvasRef.current
+		if (!canvas) return {x, y}
+
+		const rect = canvas.getBoundingClientRect()
+		const randomX = Math.random() * rect.width
+		const randomY = Math.random() * rect.height
+
+		const direction = {
+			x: randomX - x,
+			y: randomY - y,
+		}
+
+		const magnitude = Math.sqrt(direction.x * direction.x + direction.y * direction.y)
+		if (magnitude > 0) {
+			direction.x = (direction.x / magnitude) * mag
+			direction.y = (direction.y / magnitude) * mag
+		}
+
+		return {
+			x: x + direction.x,
+			y: y + direction.y,
+		}
+	}
+
+	const nextWord = (word, canvas) => {
+		// const ctx = canvas.getContext("2d")!
+
+		// 获取 canvas 的逻辑尺寸(去除 DPI 缩放)
+		const rect = canvas.getBoundingClientRect()
+		const logicalWidth = rect.width
+		const logicalHeight = rect.height
+
+		// Create off-screen canvas for text rendering
+		const offscreenCanvas = document.createElement("canvas")
+		offscreenCanvas.width = logicalWidth
+		offscreenCanvas.height = logicalHeight
+		const offscreenCtx = offscreenCanvas.getContext("2d")
+
+		// 根据容器尺寸动态调整字体大小
+		const fontSize = Math.min(logicalWidth / 8, logicalHeight / 3, 100)
+
+		// Draw text
+		offscreenCtx.fillStyle = "white"
+		offscreenCtx.font = `bold ${fontSize}px Arial`
+		offscreenCtx.textAlign = "center"
+		offscreenCtx.textBaseline = "middle"
+		offscreenCtx.fillText(word, logicalWidth / 2, logicalHeight / 2)
+
+		const imageData = offscreenCtx.getImageData(0, 0, logicalWidth, logicalHeight)
+		const pixels = imageData.data
+
+		// Generate new color
+		// const newColor = {
+		// 	r: Math.random() * 255,
+		// 	g: Math.random() * 255,
+		// 	b: Math.random() * 255,
+		// }
+		const newColor = {
+			r: 255,
+			g: 255,
+			b: 255,
+		}
+
+		const particles = particlesRef.current
+		let particleIndex = 0
+
+		// Collect coordinates
+		const coordsIndexes = []
+		for (let i = 0; i < pixels.length; i += pixelSteps * 4) {
+			coordsIndexes.push(i)
+		}
+
+		// Shuffle coordinates for fluid motion
+		for (let i = coordsIndexes.length - 1; i > 0; i--) {
+			const j = Math.floor(Math.random() * (i + 1))
+			;[coordsIndexes[i], coordsIndexes[j]] = [coordsIndexes[j], coordsIndexes[i]]
+		}
+
+		for (const coordIndex of coordsIndexes) {
+			const pixelIndex = coordIndex
+			const alpha = pixels[pixelIndex + 3]
+
+			if (alpha > 0) {
+				const x = (pixelIndex / 4) % logicalWidth
+				const y = Math.floor(pixelIndex / 4 / logicalWidth)
+
+				let particle
+
+				if (particleIndex < particles.length) {
+					particle = particles[particleIndex]
+					particle.isKilled = false
+					particleIndex++
+				} else {
+					particle = new Particle()
+
+					const randomPos = generateRandomPos(logicalWidth / 2, logicalHeight / 2, (logicalWidth + logicalHeight) / 2)
+					particle.pos.x = randomPos.x
+					particle.pos.y = randomPos.y
+
+					particle.maxSpeed = Math.random() * 6 + 4
+					particle.maxForce = particle.maxSpeed * 0.05
+					particle.particleSize = Math.random() * 6 + 6
+					particle.colorBlendRate = Math.random() * 0.0275 + 0.0025
+
+					particles.push(particle)
+				}
+
+				// Set color transition
+				particle.startColor = {
+					r: particle.startColor.r + (particle.targetColor.r - particle.startColor.r) * particle.colorWeight,
+					g: particle.startColor.g + (particle.targetColor.g - particle.startColor.g) * particle.colorWeight,
+					b: particle.startColor.b + (particle.targetColor.b - particle.startColor.b) * particle.colorWeight,
+				}
+				particle.targetColor = newColor
+				particle.colorWeight = 0
+
+				particle.target.x = x
+				particle.target.y = y
+			}
+		}
+
+		// Kill remaining particles
+		for (let i = particleIndex; i < particles.length; i++) {
+			particles[i].kill(logicalWidth, logicalHeight)
+		}
+	}
+
+	const animate = () => {
+		const canvas = canvasRef.current
+		if (!canvas) return
+
+		const ctx = canvas.getContext("2d")
+		const particles = particlesRef.current
+		const rect = canvas.getBoundingClientRect()
+
+		// Background with motion blur
+		ctx.fillStyle = "rgba(0, 0, 0, 0.1)"
+		ctx.fillRect(0, 0, rect.width, rect.height)
+
+		// Update and draw particles
+		for (let i = particles.length - 1; i >= 0; i--) {
+			const particle = particles[i]
+			particle.move()
+			particle.draw(ctx, drawAsPoints)
+
+			// Remove dead particles that are out of bounds
+			if (particle.isKilled) {
+				if (
+					particle.pos.x < 0 ||
+					particle.pos.x > rect.width ||
+					particle.pos.y < 0 ||
+					particle.pos.y > rect.height
+				) {
+					particles.splice(i, 1)
+				}
+			}
+		}
+
+		// Handle mouse interaction
+		if (mouseRef.current.isPressed && mouseRef.current.isRightClick) {
+			particles.forEach((particle) => {
+				const distance = Math.sqrt(
+					Math.pow(particle.pos.x - mouseRef.current.x, 2) + Math.pow(particle.pos.y - mouseRef.current.y, 2),
+				)
+				if (distance < 50) {
+					particle.kill(rect.width, rect.height)
+				}
+			})
+		}
+
+		// Auto-advance words
+		frameCountRef.current++
+		if (frameCountRef.current % 240 === 0) {
+			wordIndexRef.current = (wordIndexRef.current + 1) % words.length
+			nextWord(words[wordIndexRef.current], canvas)
+		}
+
+		animationRef.current = requestAnimationFrame(animate)
+	}
+
+	// 设置 canvas 尺寸以适配容器和高 DPI 屏幕
+	const resizeCanvas = () => {
+		const canvas = canvasRef.current
+		const container = containerRef.current
+		if (!canvas || !container) return
+
+		const rect = container.getBoundingClientRect()
+		const dpr = window.devicePixelRatio || 1
+
+		// 设置 canvas 实际像素尺寸(考虑 DPI)
+		canvas.width = rect.width * dpr
+		canvas.height = rect.height * dpr
+
+		// 设置 canvas 显示尺寸
+		canvas.style.width = `${rect.width}px`
+		canvas.style.height = `${rect.height}px`
+
+		// 缩放 canvas 上下文以匹配 DPI
+		const ctx = canvas.getContext("2d")
+		if (ctx) {
+			ctx.scale(dpr, dpr)
+		}
+
+		// 重新生成当前单词的粒子
+		if (particlesRef.current.length > 0) {
+			nextWord(words[wordIndexRef.current], canvas)
+		}
+	}
+
+	useEffect(() => {
+		const canvas = canvasRef.current
+		if (!canvas) return
+
+		// 初始化 canvas 尺寸
+		resizeCanvas()
+
+		// 监听窗口大小变化
+		const handleResize = () => {
+			resizeCanvas()
+		}
+		window.addEventListener("resize", handleResize)
+
+		// Initialize with first word
+		nextWord(words[0], canvas)
+
+		// Start animation
+		animate()
+
+		// Mouse event handlers - 修正坐标映射
+		const handleMouseDown = (e) => {
+			mouseRef.current.isPressed = true
+			mouseRef.current.isRightClick = e.button === 2
+			const rect = canvas.getBoundingClientRect()
+			// 坐标映射:从显示尺寸映射到 canvas 逻辑尺寸
+			mouseRef.current.x = ((e.clientX - rect.left) / rect.width) * rect.width
+			mouseRef.current.y = ((e.clientY - rect.top) / rect.height) * rect.height
+		}
+
+		const handleMouseUp = () => {
+			mouseRef.current.isPressed = false
+			mouseRef.current.isRightClick = false
+		}
+
+		const handleMouseMove = (e) => {
+			const rect = canvas.getBoundingClientRect()
+			// 坐标映射:从显示尺寸映射到 canvas 逻辑尺寸
+			mouseRef.current.x = ((e.clientX - rect.left) / rect.width) * rect.width
+			mouseRef.current.y = ((e.clientY - rect.top) / rect.height) * rect.height
+		}
+
+		const handleContextMenu = (e) => {
+			e.preventDefault()
+		}
+
+		canvas.addEventListener("mousedown", handleMouseDown)
+		canvas.addEventListener("mouseup", handleMouseUp)
+		canvas.addEventListener("mousemove", handleMouseMove)
+		canvas.addEventListener("contextmenu", handleContextMenu)
+
+		return () => {
+			if (animationRef.current) {
+				cancelAnimationFrame(animationRef.current)
+			}
+			window.removeEventListener("resize", handleResize)
+			canvas.removeEventListener("mousedown", handleMouseDown)
+			canvas.removeEventListener("mouseup", handleMouseUp)
+			canvas.removeEventListener("mousemove", handleMouseMove)
+			canvas.removeEventListener("contextmenu", handleContextMenu)
+		}
+	}, [])
+
+
  return (
 	<>
-	 <section id="hero" className="noisy">
-		<h1 className="title">MOJITO</h1>
-		
-		<img
-		 src="/images/hero-left-leaf.png"
-		 alt="left-leaf"
-		 className="left-leaf"
-		/>
-		<img
-		 src="/images/hero-right-leaf.png"
-		 alt="right-leaf"
-		 className="right-leaf"
-		/>
-		
-		<div className="body">
-		 {/* <img src="/images/arrow.png" alt="arrow" className="arrow" /> */}
-		 
-		 <div className="content">
-			<div className="space-y-5 hidden md:block">
-			 <p>Cool. Crisp. Classic.</p>
-			 <p className="subtitle">
-				Sip the Spirit <br /> of Summer
-			 </p>
-			</div>
-			
-			<div className="view-cocktails">
-			 <p className="subtitle">
-				Every cocktail on our menu is a blend of premium ingredients,
-				creative flair, and timeless recipes — designed to delight your
-				senses.
-			 </p>
-			 <a href="#cocktails">View cocktails</a>
-			</div>
-		 </div>
-		</div>
-	 </section>
-	 
-	 <div className="video absolute inset-0">
-		<video
-		 ref={videoRef}
-		 muted
-		 playsInline
-		 preload="auto"
-		 src="/videos/output.mp4"
-		/>
-	 </div>
+		<section ref={containerRef} className="relative" id="evermem">
+			<canvas ref={canvasRef} />
+
+			{/* 滚动提示 */}
+			<ScrollIndicator text="Scroll to explore" delay={2} />
+		</section>
 	</>
  );
 };
-
 export default Hero;

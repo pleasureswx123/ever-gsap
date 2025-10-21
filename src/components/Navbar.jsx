@@ -7,36 +7,34 @@ const Navbar = () => {
  useGSAP(() => {
 	const navTween = gsap.timeline({
 	 scrollTrigger: {
-		trigger: 'nav',
+		trigger: '.nav-container',
 		start: 'bottom top'
 	 }
 	});
-	
-	navTween.fromTo('nav', { backgroundColor: 'transparent' }, {
+
+	navTween.fromTo('.nav-container', { backgroundColor: 'transparent' }, {
 	 backgroundColor: '#00000050',
 	 backgroundFilter: 'blur(10px)',
 	 duration: 1,
 	 ease: 'power1.inOut'
 	});
  })
- 
+
  return (
-	<nav>
-	 <div>
-		<a href="#home" className="flex items-center gap-2">
-		 <img src="/images/logo.png" alt="logo" />
-		 <p>Velvet Pour</p>
-		</a>
-		
-		<ul>
-		 {navLinks.map((link) => (
-			<li key={link.id}>
-			 <a href={`#${link.id}`}>{link.title}</a>
-			</li>
-		 ))}
-		</ul>
-	 </div>
-	</nav>
+	<div className="nav-container">
+		<div className="nav-content">
+			<a href="#hero" className="flex items-center gap-2">
+				<img src="/images/ever/logo.png" alt="logo"/>
+			</a>
+			<div className="nav-box">
+				<nav>
+					{navLinks.map((link) => (
+						<a key={link.id} href={`#${link.id}`}>{link.title}</a>
+					))}
+				</nav>
+			</div>
+		</div>
+	</div>
  )
 }
 export default Navbar
