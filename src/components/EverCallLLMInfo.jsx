@@ -119,12 +119,25 @@ export default function EverCallLLMInfo() {
       },
     });
     // 标题动画
-    tl.from('.workflow-title', {
-      // opacity: 0,
-      y: -200,
+    // tl.from('.workflow-title', {
+    //   // opacity: 0,
+    //   y: -200,
+    //   duration: 2,
+    //   ease: 'expo.out',
+    // });
+    tl.from('.feature-item', {
+      opacity: 0,
       duration: 2,
+      stagger: 0.2,
       ease: 'expo.out',
     });
+    // tl.to('.feature-item', {
+    //   // opacity: 0,
+    //   y: 0,
+    //   duration: 2,
+    //   stagger: 0.2,
+    //   ease: 'expo.out',
+    // });
 
   }, { scope: containerRef });
   const handleAnimationComplete = () => {
@@ -132,7 +145,7 @@ export default function EverCallLLMInfo() {
   };
 
   return (
-    <div className="w-full h-dvh flex justify-center items-center relative">
+    <div ref={containerRef} className="w-full h-dvh flex justify-center items-center relative">
       {/*在这里用three.js生成由一个由多个简单的长方形块组成的渐变的具有视觉冲击力的背景效果*/}
       <div className="w-full h-full absolute inset-0">
         <LiquidEther
@@ -154,7 +167,7 @@ export default function EverCallLLMInfo() {
         />
       </div>
 
-      <div ref={containerRef} className="w-full">
+      <div className="w-full">
         <div className="flex justify-center items-center">
           <BlurText
             text="LLM直接进行角色扮演很出戏的情况"
@@ -165,7 +178,6 @@ export default function EverCallLLMInfo() {
             className="text-center text-4xl"
           />
         </div>
-
 
         <FeaturesSectionWithHoverEffects/>
       </div>
