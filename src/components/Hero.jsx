@@ -1,5 +1,7 @@
 import { useRef, useEffect } from "react";
 import ScrollIndicator from "./ScrollIndicator.jsx";
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
 
 class Particle {
 	pos = {x: 0, y: 0}
@@ -415,9 +417,30 @@ const Hero = () => {
 	}, [])
 
 
+	useGSAP(() => {
+		const tl = gsap.timeline({
+			scrollTrigger: {
+				trigger: containerRef.current,
+				start: 'top top',
+				// toggleActions: 'play pause reverse pause',
+				pin: true,
+				scrub: true,
+				markers: true,
+			},
+		});
+		tl.from('.canvas-el', {
+			opacity: 0,
+			duration: 20,
+			ease: 'none',
+		});
+
+	}, { scope: containerRef });
+
+
  return (
 	<>
 		<section ref={containerRef} className="relative w-full h-dvh" id="evermem">
+			<div className="canvas-el hidden left-0 right-0 absolute w-0 h-0"></div>
 			<canvas ref={canvasRef} />
 
 			{/* 滚动提示 */}

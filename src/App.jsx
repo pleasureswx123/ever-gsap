@@ -15,10 +15,37 @@ import Contact from './components/Contact.jsx'
 import EverCallTopic from './components/EverCallTopic.jsx'
 import TopicTree from './components/TopicTree.jsx'
 import Dither from './components/Dither.jsx'
+import DotGrid from './components/DotGrid.jsx'
+import EverCallTopicControl from './components/EverCallTopicControl.jsx'
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const App = () => {
+	const Bg1= () => {
+		return (
+			// <Dither
+			// 	waveColor={[0.5, 0.5, 0.5]}
+			// 	disableAnimation={false}
+			// 	enableMouseInteraction={true}
+			// 	mouseRadius={0.3}
+			// 	colorNum={4}
+			// 	waveAmplitude={0.3}
+			// 	waveFrequency={3}
+			// 	waveSpeed={0.05}
+			// />
+		<DotGrid
+			dotSize={5}
+			gap={15}
+			baseColor="#1a1a1a"
+			activeColor="#5227FF"
+			proximity={120}
+			shockRadius={250}
+			shockStrength={5}
+			resistance={750}
+			returnDuration={1.5}
+		/>
+		)
+	}
  return (
 	<main>
 	 <Navbar />
@@ -29,7 +56,7 @@ const App = () => {
 	 <EverCallLLMInfo />
 		<EverCallTopic
 			badge="Topic Control"
-			BgComponent={Dither}
+			BgComponent={Bg1}
 			title="话题控制"
 			description="让对话围绕核心主题有序开展,避免偏离与散漫。"
 			features={[{
@@ -41,10 +68,11 @@ const App = () => {
 			}]}
 		>
 			{/*  话题树组件 */}
-			<div className="mt-8 max-w-xl mx-auto skew-x-[8deg]">
+			<div className="mt-8 max-w-xl mx-auto">
 				<TopicTree/>
 			</div>
 		</EverCallTopic>
+		<EverCallTopicControl />
 
 
 

@@ -405,17 +405,17 @@ export default function Intro() {
 			opacity: 0,
 			x: 200,
 			y: 200,
-			duration: 2,
+			duration: 4,
 			ease: "expo.out",
-			stagger: 0.1
+			stagger: 0.2
 		}, 2)
 		// 创建统计数据动画
 		tl.from(".intro-stat", {
 			opacity: 0,
 			yPercent: 50,
-			duration: 2,
+			duration: 4,
 			ease: "power2.out",
-			stagger: 0.1
+			stagger: 0.2
 		}, 3)
 		ScrollTrigger.create({
 			animation: tl,
