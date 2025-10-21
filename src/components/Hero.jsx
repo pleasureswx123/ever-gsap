@@ -417,7 +417,7 @@ const Hero = () => {
 
  return (
 	<>
-		<section ref={containerRef} className="relative" id="evermem">
+		<section ref={containerRef} className="relative w-full h-dvh" id="evermem">
 			<canvas ref={canvasRef} />
 
 			{/* 滚动提示 */}

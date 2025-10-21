@@ -6,6 +6,10 @@ import { Canvas, useFrame } from "@react-three/fiber"
 import { PerspectiveCamera } from "@react-three/drei"
 import { degToRad } from "three/src/math/MathUtils.js"
 import { ArrowRight, Github, Star } from "lucide-react"
+import gsap from "gsap"
+import { SplitText, ScrollTrigger } from "gsap/all"
+import { useGSAP } from "@gsap/react"
+import ScrollIndicator from "./ScrollIndicator.jsx";
 
 function extendMaterial(BaseMaterial, cfg) {
 	const physical = THREE.ShaderLib.physical
@@ -157,13 +161,7 @@ float cnoise(vec3 P){
 }
 `
 
-function createStackedPlanesBufferGeometry(
-	n,
-	width,
-	height,
-	spacing,
-	heightSegments
-) {
+function createStackedPlanesBufferGeometry(n, width, height, spacing, heightSegments) {
 	const geometry = new THREE.BufferGeometry()
 	const numVertices = n * (heightSegments + 1) * 2
 	const numFaces = n * heightSegments * 2
@@ -264,16 +262,7 @@ const DirLight = ({ position, color }) => {
 	return <directionalLight ref={dir} color={color} intensity={1} position={position} />
 }
 
-const Beams = ({
-								 beamWidth = 2,
-								 beamHeight = 15,
-								 beamNumber = 12,
-								 lightColor = "#ffffff",
-								 speed = 2,
-								 noiseIntensity = 1.75,
-								 scale = 0.2,
-								 rotation = 0,
-							 }) => {
+const Beams = ({beamWidth = 2, beamHeight = 15, beamNumber = 12, lightColor = "#ffffff", speed = 2, noiseIntensity = 1.75, scale = 0.2, rotation = 0,}) => {
 	const meshRef = useRef(null)
 
 	const beamMaterial = useMemo(
@@ -382,8 +371,68 @@ const Button = ({ variant = "default", size = "sm", className = "", children, ..
 }
 
 export default function Intro() {
+	useGSAP(() => {
+		const tl = gsap.timeline();
+		// 创建 Badge 动画
+		tl.from(".intro-badge", {
+			opacity: 0,
+			x: 1000,
+			scale: 0.1,
+			duration: 2,
+			// ease: "expo.in",
+			// delay: 0.2,
+			stagger: 0.05,
+		}, 0)
+		// 创建标题动画 - 字符级别
+		const titleSplit = SplitText.create(".intro-title", {
+			type: "chars",
+		})
+		tl.from(titleSplit.chars, {
+			opacity: 0,
+			x: -500,
+			y: -500,
+			scale: 0.1,
+			duration: 2,
+			// ease: "back.out",
+			stagger: 0.03,
+			delay: 0.4,
+		}, 1)
+		// gsap.set(".intro-subtitle", { opacity: 1 });
+		const introSubtitleSplit = SplitText.create(".intro-subtitle", {
+			type: "lines"
+		});
+		tl.from(introSubtitleSplit.lines, {
+			opacity: 0,
+			x: 200,
+			y: 200,
+			duration: 2,
+			ease: "expo.out",
+			stagger: 0.1
+		}, 2)
+		// 创建统计数据动画
+		tl.from(".intro-stat", {
+			opacity: 0,
+			yPercent: 50,
+			duration: 2,
+			ease: "power2.out",
+			stagger: 0.1
+		}, 3)
+		ScrollTrigger.create({
+			animation: tl,
+			trigger: '.home-info',
+			start: "top top",
+			// end: 'bottom bottom',
+			toggleActions: "play none reverse",
+			scrub: 2,
+			pin: true,
+			// pinSpacing: false,
+			anticipatePin: 1,
+			markers: true,
+		})
+	})
+
 	return (
-		<div id="intro" className="relative noisy">
+		<div id="intro" className="home-info relative h-dvh w-full noisy">
 			{/* Beams Background */}
 			<div className="absolute inset-0 z-0">
 				<Beams
@@ -399,44 +448,43 @@ export default function Intro() {
 			</div>
 
 			{/* Hero Content */}
-			<div className="relative z-10 flex min-h-[calc(100vh-4rem)] items-center">
+			<div className="relative z-10 flex h-dvh w-full items-center">
 				<div className="mx-auto max-w-7xl px-6 lg:px-8">
 					<div className="mx-auto max-w-4xl text-center">
 						{/* Badge */}
-						<div className="mb-8 inline-flex items-center rounded-full bg-white/5 backdrop-blur-xl border border-white/10 px-4 py-2 text-sm text-white/90">
+						<div className="intro-badge mb-8 inline-flex items-center rounded-full bg-white/5 backdrop-blur-xl border border-white/10 px-4 py-2 text-sm text-white/90">
 							<Star className="mr-2 h-4 w-4 text-white" />
 							{"Evercall ai engine"}
 						</div>
 
 						{/* Main Heading */}
-						<h1 className="mb-6 text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
-							EverCall{" "}
-							<span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
-                DialogEngine
-              </span>{" "}
+						<h1 className="intro-title mb-6 text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+							EverCall DialogEngine
+						</h1>
+						<h1 className="intro-title mb-6 text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
 							Evermem Engine
 						</h1>
 
 						{/* Subtitle */}
-						<p className="mb-10 text-base text-justify sm:text-lg lg:text-xl max-w-3xl mx-auto bg-gradient-to-r from-gray-200 via-white to-gray-200 bg-clip-text text-transparent">
+						<div className="intro-subtitle text-white will-change-[transform,opacity] mb-10 text-base text-justify sm:text-lg lg:text-xl max-w-3xl mx-auto">
 							EverAI 融合语言学与心理学原理，为 LLM 应用提供智能对话与长期记忆能力，让 AI 从工具变成真正的情感陪伴者，同时降低 80% 的 Token 成本。
-						</p>
+						</div>
 
 						{/* Stats */}
 						<div className="grid grid-cols-1 sm:grid-cols-4 gap-8 max-w-2xl mx-auto">
-							<div className="text-center">
+							<div className="intro-stat text-center">
 								<div className="text-3xl font-bold text-white mb-2">{"<"}100ms</div>
 								<div className="text-white/60 text-sm">响应速度</div>
 							</div>
-							<div className="text-center">
+							<div className="intro-stat text-center">
 								<div className="text-3xl font-bold text-white mb-2">69.7%</div>
 								<div className="text-white/60 text-sm">检索准确率</div>
 							</div>
-							<div className="text-center">
+							<div className="intro-stat text-center">
 								<div className="text-3xl font-bold text-white mb-2">80%</div>
 								<div className="text-white/60 text-sm">Token 节省</div>
 							</div>
-							<div className="text-center">
+							<div className="intro-stat text-center">
 								<div className="text-3xl font-bold text-white mb-2">4 项</div>
 								<div className="text-white/60 text-sm">发明专利</div>
 							</div>
@@ -449,26 +497,7 @@ export default function Intro() {
 			<div className="absolute inset-0 z-0 bg-gradient-to-t from-black/50 via-transparent to-black/30" />
 
 			{/* 滚动提示 */}
-			<div className="absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 z-10">
-				<div className="scroll-indicator flex flex-col items-center gap-2 text-gray-400">
-            <span className="text-xs md:text-sm uppercase tracking-widest">
-              Scroll to explore
-            </span>
-					<svg
-						className="w-5 h-5 md:w-6 md:h-6"
-						fill="none"
-						stroke="currentColor"
-						viewBox="0 0 24 24"
-					>
-						<path
-							strokeLinecap="round"
-							strokeLinejoin="round"
-							strokeWidth={2}
-							d="M19 14l-7 7m0 0l-7-7m7 7V3"
-						/>
-					</svg>
-				</div>
-			</div>
+			<ScrollIndicator text="Scroll to explore" delay={2} />
 		</div>
 	)
 }

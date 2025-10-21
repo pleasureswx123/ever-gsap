@@ -78,7 +78,7 @@ const CosmosHero = () => {
       <section
         ref={containerRef}
         id="evercall"
-        className="relative min-h-dvh w-full flex flex-col items-center justify-center overflow-hidden bg-black"
+        className="relative h-dvh w-full flex flex-col items-center justify-center overflow-hidden bg-black"
       >
         {/* 噪点背景 */}
         <div className="noisy absolute inset-0" />
