@@ -83,7 +83,7 @@ const WorkflowDiagram = () => {
     // 标题动画
     tl.from('.workflow-title', {
       // opacity: 0,
-      y: -300,
+      y: -200,
       duration: 2,
       ease: 'expo.out',
     });
@@ -154,14 +154,14 @@ const WorkflowDiagram = () => {
       {/*在这里增加一个用three生成的简单背景，让背景具有视觉上的冲击力*/}
       <BackgroundThree />
 
-      <div className="relative z-10 container mx-auto p-5 flex flex-row items-center justify-center h-full w-full">
+      <div className="relative z-10 container mx-auto p-5 flex flex-col gap-10 items-center justify-center h-full w-full">
         {/* 标题 */}
         <div className="text-center mb-4 md:mb-8">
-          <h2 className="workflow-title text-4xl md:text-6xl lg:text-7xl font-modern-negra text-gradient mb-6">
-            工作流程
+          <h2 className="workflow-title text-4xl md:text-6xl lg:text-7xl text-gradient mb-6 leading-none">
+            对话分析引擎：让 AI 成为情感陪伴者
           </h2>
-          <p className="workflow-title text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
-            智能对话引擎的完整处理流程
+          <p className="workflow-title text-center font-modern-negra text-lg md:text-xl text-gray-400 text-gradient">
+            我们的对话分析引擎融合语言学与心理学原理，助力数字人实现更具温度的陪伴，从工具进阶为真正的情感陪伴者
           </p>
         </div>
 
@@ -181,7 +181,7 @@ const WorkflowDiagram = () => {
                     <div className="flex items-center gap-2 mb-4">
                       <div
                         className={`w-2 h-2 rounded-full ${step.color === 'green' ? 'bg-green-500 status-dot-green' : 'bg-gray-500'}`}/>
-                      <span className="text-sm font-sans text-white">{step.title}</span>
+                      <span className="text-base font-sans text-white">{step.title}</span>
                     </div>
 
                     {/* 信息 */}
@@ -220,7 +220,7 @@ const WorkflowDiagram = () => {
                     <div className="flex items-center gap-2 mb-4">
                       <div
                         className={`w-2 h-2 rounded-full ${step.color === 'green' ? 'bg-green-500 status-dot-green' : 'bg-gray-500'}`}/>
-                      <span className="text-sm font-sans text-white">{step.title}</span>
+                      <span className="text-base font-sans text-white">{step.title}</span>
                     </div>
 
                     {/* 信息 */}
@@ -259,7 +259,7 @@ const WorkflowDiagram = () => {
                     <div className="flex items-center gap-2 mb-4">
                       <div
                         className={`w-2 h-2 rounded-full ${step.color === 'green' ? 'bg-green-500 status-dot-green' : 'bg-gray-500'}`}/>
-                      <span className="text-sm font-sans text-white">{step.title}</span>
+                      <span className="text-base font-sans text-white">{step.title}</span>
                     </div>
 
                     {/* 信息 */}

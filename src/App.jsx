@@ -6,6 +6,7 @@ import CosmosHero from './components/CosmosHero.jsx'
 import Hero from './components/Hero.jsx'
 import Intro from './components/Intro.jsx'
 import WorkflowDiagram from './components/WorkflowDiagram.jsx'
+import EverCallLLMInfo from './components/EverCallLLMInfo.jsx'
 import Cocktails from './components/Cocktails.jsx'
 import About from './components/About.jsx'
 import Art from './components/Art.jsx'
@@ -22,6 +23,9 @@ const App = () => {
 	 <Hero />
 	 <Intro />
 	 <WorkflowDiagram />
+	 <EverCallLLMInfo />
+
+
 
 	 <Cocktails />
 	 <About />

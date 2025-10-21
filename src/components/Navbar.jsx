@@ -14,7 +14,7 @@ const Navbar = () => {
 
 	navTween.fromTo('.nav-container', { backgroundColor: 'transparent' }, {
 	 backgroundColor: '#00000050',
-	 backgroundFilter: 'blur(10px)',
+	 backdropFilter: 'blur(10px)',
 	 duration: 1,
 	 ease: 'power1.inOut'
 	});
@@ -28,8 +28,8 @@ const Navbar = () => {
 			</a>
 			<div className="nav-box">
 				<nav>
-					{navLinks.map((link) => (
-						<a key={link.id} href={`#${link.id}`}>{link.title}</a>
+					{navLinks.map((link, index) => (
+						<a key={`${link.id}-${index}`} href={`#${link.id}`}>{link.title}</a>
 					))}
 				</nav>
 			</div>
