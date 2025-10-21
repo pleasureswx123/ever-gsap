@@ -427,7 +427,6 @@ export default function Intro() {
 			pin: true,
 			// pinSpacing: false,
 			anticipatePin: 1,
-			markers: true,
 		})
 	})
 
