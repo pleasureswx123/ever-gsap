@@ -43,31 +43,27 @@ const features = [
 
 export default function EverCallTopicControl() {
   return (
-    <div className="w-full h-dvh relative flex items-center justify-center">
-      <div className="absolute inset-0 z-[1]"><DarkVeil /></div>
-      <div className="relative z-[2] w-max-7xl flex flex-col lg:flex-row gap-12">
-        <div className="basis-2/5">
-          <div
-            className="flex transform-gpu flex-col gap-1">
-            <h3 className="text-2xl font-semibold text-white">
-              发起话题情境
-            </h3>
-            <p className="max-w-lg text-white">
-              在冷启动、冷场、话题疲劳、情绪突变、关系升级、收尾时，主动抛出合适话题。
-            </p>
-          </div>
-
-          <div className="rounded-2xl">
-            {/*<img src="/evercall/type.png" alt="topic-control" className="w-3/4 h-auto object-contain"/>*/}
-            {/*  话题详情卡片组件*/}
-            <div className="mt-6">
-              <TopicDetailCard />
+    <div id="EverCallTopicControl" className="w-full h-dvh relative">
+      <div className="absolute inset-0"><DarkVeil /></div>
+      <div className="relative max-w-7xl mx-auto w-full h-full flex items-center">
+        <div className="w-full flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+          <div className="EverCallTopicControlLeft  md:max-w-xl space-y-8">
+            <div
+              className="flex transform-gpu flex-col gap-1">
+              <h3 className="text-2xl font-semibold text-white">
+                发起话题情境
+              </h3>
+              <p className="text-white">
+                在冷启动、冷场、话题疲劳、情绪突变、关系升级、收尾时，主动抛出合适话题。
+              </p>
+            </div>
+            <div className="rounded-2xl">
+              <div className="mt-6">
+                <TopicDetailCard/>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div className="basis-3/5 flex items-center justify-center border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden">
-          <div>
+          <div className="EverCallTopicControlRight flex-1 rounded-lg">
             <div className="mb-6">
               <div className="flex items-baseline gap-2">
             <span className="text-4xl font-bold text-zinc-100">
@@ -89,7 +85,7 @@ export default function EverCallTopicControl() {
                         : "text-zinc-600",
                     )}
                   >
-                    <Check size={24} />
+                    <Check size={24}/>
                   </div>
                   <div>
                     <div className="text-sm font-medium text-zinc-100">

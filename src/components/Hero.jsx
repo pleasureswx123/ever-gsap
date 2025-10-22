@@ -425,7 +425,7 @@ const Hero = () => {
 				// toggleActions: 'play pause reverse pause',
 				pin: true,
 				scrub: true,
-				markers: true,
+				// markers: true,
 			},
 		});
 		tl.from('.canvas-el', {

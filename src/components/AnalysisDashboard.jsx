@@ -124,7 +124,7 @@ function AnalysisCard({ dimension, className }) {
   return (
     <div
       className={cn(
-        "bg-black border border-zinc-700 rounded-lg p-2 hover:bg-[rgb(20,20,22)] transition-colors",
+        "bg-black analysis-card border border-zinc-700 rounded-lg p-2 hover:bg-[rgb(20,20,22)] transition-colors",
         className
       )}
     >

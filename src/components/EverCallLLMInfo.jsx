@@ -115,7 +115,7 @@ export default function EverCallLLMInfo() {
         // toggleActions: 'play pause reverse pause',
         pin: true,
         scrub: true,
-        markers: true,
+        // markers: true,
       },
     });
     // 标题动画

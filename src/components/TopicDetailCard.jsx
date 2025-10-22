@@ -7,7 +7,7 @@ export function TopicDetailCard({ className }) {
   return (
     <div
       className={cn(
-        "w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border bg-zinc-900 border-zinc-800 pb-2",
+        "w-full rounded-2xl shadow-2xl overflow-hidden border bg-zinc-900 border-zinc-800 pb-2",
         className
       )}
     >

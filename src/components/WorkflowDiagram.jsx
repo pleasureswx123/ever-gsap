@@ -1,48 +1,6 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { useRef, useMemo } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Points, PointMaterial } from '@react-three/drei';
-import * as THREE from 'three';
-import CurvedLoop from './CurvedLoop';
-
-
-const Stars = () => {
-  const ref = useRef();
-  const positions = useMemo(() => {
-    const n = 4000;
-    const arr = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) {
-      const r = Math.pow(Math.random(), 0.6) * 4.0 + 0.6;
-      const t = Math.random() * Math.PI * 2;
-      const p = Math.acos(2 * Math.random() - 1);
-      arr[i * 3] = r * Math.sin(p) * Math.cos(t);
-      arr[i * 3 + 1] = r * Math.sin(p) * Math.sin(t);
-      arr[i * 3 + 2] = r * Math.cos(p);
-    }
-    return arr;
-  }, []);
-  useFrame((_, delta) => {
-    if (ref.current) {
-      ref.current.rotation.y += delta * 0.06;
-      ref.current.rotation.x += delta * 0.02;
-    }
-  });
-  return (
-    <Points ref={ref} positions={positions} stride={3}>
-      <PointMaterial transparent color="#6dd1ff" size={0.014} sizeAttenuation depthWrite={false} blending={THREE.AdditiveBlending} />
-    </Points>
-  );
-};
-
-const BackgroundThree = () => (
-  <Canvas className="!absolute inset-0 -z-10 pointer-events-none" dpr={[1, 2]} camera={{ position: [0, 0, 2.8], fov: 60 }} gl={{ antialias: true }}>
-    <color attach="background" args={['#000']} />
-    <fog attach="fog" args={['#05050a', 2, 7]} />
-    <Stars />
-  </Canvas>
-);
-
+import { useRef } from 'react';
 
 const WorkflowDiagram = () => {
   const containerRef = useRef();
@@ -79,7 +37,7 @@ const WorkflowDiagram = () => {
         // toggleActions: 'play pause reverse pause',
         pin: true,
         scrub: true,
-        markers: true,
+        // markers: true,
       },
     });
     // 标题动画
@@ -149,15 +107,9 @@ const WorkflowDiagram = () => {
     <section
       ref={containerRef}
       id="workflow"
-      className="relative h-dvh w-full bg-black"
+      className="relative h-dvh w-full"
     >
-      {/* 噪点背景 */}
-      <div className="noisy" />
-      {/*在这里增加一个用three生成的简单背景，让背景具有视觉上的冲击力*/}
-      <BackgroundThree />
-
-      <div className="relative z-10 container mx-auto p-5 flex flex-col gap-10 items-center justify-center h-full w-full">
-        {/* 标题 */}
+      <div className="flex flex-col gap-10 items-center justify-center h-full w-full max-w-4xl m-auto">
         <div className="text-center mb-4 md:mb-8">
           <h2 className="workflow-title text-4xl md:text-6xl text-gradient mb-6 leading-none">
             对话分析引擎让 ✦ AI ✦ 成为情感陪伴者
@@ -167,7 +119,6 @@ const WorkflowDiagram = () => {
           </p>
         </div>
 
-        {/* 流程图容器 */}
         <div
           className="workflow-container max-w-6xl relative mx-auto bg-gradient-to-br from-zinc-300 from-10% via-zinc-500 via-30% to-zinc-500 to-90% p-4 rounded-3xl">
           <div className="noisy"/>
@@ -284,7 +235,6 @@ const WorkflowDiagram = () => {
             </div>
           </div>
         </div>
-
       </div>
     </section>
   );
