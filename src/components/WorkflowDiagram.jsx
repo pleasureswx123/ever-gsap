@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { useRef } from 'react';
 
 const WorkflowDiagram = () => {
-  const containerRef = useRef();
 
   // 工作流程数据
   const workflowSteps = [
@@ -29,83 +28,8 @@ const WorkflowDiagram = () => {
     ],
   ];
 
-  useGSAP(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: 'top top',
-        // toggleActions: 'play pause reverse pause',
-        pin: true,
-        scrub: true,
-        // markers: true,
-      },
-    });
-    // 标题动画
-    tl.from('.workflow-title', {
-      // opacity: 0,
-      y: -200,
-      duration: 2,
-      ease: 'expo.out',
-    });
-    tl.add("workflow")
-    // 节点依次出现动画
-    tl.from('.workflow-container', {
-      opacity: 0,
-      // skewY: 60,
-      skewX: 60,
-      transformOrigin: 'center center',
-      duration: 2,
-      ease: 'expo.out',
-    });
-    tl.to('.workflow-container', {
-      opacity: 1,
-      // skewY: 0,
-      skewX: 0,
-      transformOrigin: 'center center',
-      duration: 2,
-      ease: 'expo.out',
-    });
-    tl.to('.workflow-node', {
-      opacity: 1,
-      scale: 1,
-      duration: 5,
-      stagger: 0.2,
-      ease: 'expo.out',
-    }, 'workflow');
-
-    // 连接线动画
-    // tl.from('.workflow-line', {
-    //   scaleX: 0,
-    //   transformOrigin: 'left center',
-    //   duration: 0.4,
-    //   stagger: 0.1,
-    //   ease: 'power2.out',
-    // }, '-=1');
-    //
-    // tl.from('.workflow-vertical-line', {
-    //   scaleY: 0,
-    //   transformOrigin: 'top center',
-    //   duration: 0.4,
-    //   stagger: 0.1,
-    //   ease: 'power2.out',
-    // }, '-=1');
-
-    // 状态指示器脉冲动画
-    gsap.to('.status-dot-green', {
-      scale: 1.2,
-      opacity: 0.6,
-      duration: 2,
-      repeat: -1,
-      yoyo: true,
-      ease: 'power1.inOut',
-      stagger: 0.2
-    });
-
-  }, { scope: containerRef });
-
   return (
     <section
-      ref={containerRef}
       id="workflow"
       className="relative h-dvh w-full"
     >

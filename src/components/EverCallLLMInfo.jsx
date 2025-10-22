@@ -105,47 +105,11 @@ const Feature = ({title, specificPerformance, problemCrux, icon, index = 0}) => 
 
 
 export default function EverCallLLMInfo() {
-  const containerRef = useRef();
-
-  useGSAP(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: 'top top',
-        // toggleActions: 'play pause reverse pause',
-        pin: true,
-        scrub: true,
-        // markers: true,
-      },
-    });
-    // 标题动画
-    // tl.from('.workflow-title', {
-    //   // opacity: 0,
-    //   y: -200,
-    //   duration: 2,
-    //   ease: 'expo.out',
-    // });
-    tl.from('.feature-item', {
-      opacity: 0,
-      duration: 2,
-      stagger: 0.2,
-      ease: 'expo.out',
-    });
-    // tl.to('.feature-item', {
-    //   // opacity: 0,
-    //   y: 0,
-    //   duration: 2,
-    //   stagger: 0.2,
-    //   ease: 'expo.out',
-    // });
-
-  }, { scope: containerRef });
   const handleAnimationComplete = () => {
     console.log('Animation completed!');
   };
-
   return (
-    <div ref={containerRef} className="w-full h-dvh flex justify-center items-center relative">
+    <div id="llminfo" className="w-full h-dvh flex justify-center items-center relative">
       {/*在这里用three.js生成由一个由多个简单的长方形块组成的渐变的具有视觉冲击力的背景效果*/}
       <div className="w-full h-full absolute inset-0">
         <LiquidEther

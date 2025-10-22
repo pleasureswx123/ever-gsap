@@ -371,68 +371,8 @@ const Button = ({ variant = "default", size = "sm", className = "", children, ..
 }
 
 export default function Intro() {
-	const containerRef = useRef();
-	useGSAP(() => {
-		const tl = gsap.timeline({
-			scrollTrigger: {
-				trigger: containerRef.current,
-				start: 'top top',
-				end: 'bottom 10%',
-				// toggleActions: 'play pause reverse pause',
-				pin: true,
-				scrub: true,
-				// markers: true,
-			},
-		});
-		// 创建 Badge 动画
-		tl.from(".intro-badge", {
-			opacity: 0,
-			x: 1000,
-			scale: 0.1,
-			duration: 2,
-			// ease: "expo.in",
-			// delay: 0.2,
-			stagger: 0.05,
-		}, 0)
-		// 创建标题动画 - 字符级别
-		const titleSplit = SplitText.create(".intro-title", {
-			type: "chars",
-		})
-		tl.from(titleSplit.chars, {
-			opacity: 0,
-			x: -500,
-			y: -500,
-			scale: 0.1,
-			duration: 2,
-			// ease: "back.out",
-			stagger: 0.03,
-			delay: 0.4,
-		}, 1)
-		// gsap.set(".intro-subtitle", { opacity: 1 });
-		const introSubtitleSplit = SplitText.create(".intro-subtitle", {
-			type: "lines"
-		});
-		tl.from(introSubtitleSplit.lines, {
-			opacity: 0,
-			x: 200,
-			y: 200,
-			duration: 4,
-			ease: "expo.out",
-			stagger: 0.2
-		}, 2)
-		// 创建统计数据动画
-		tl.from(".intro-stat", {
-			opacity: 0,
-			yPercent: 50,
-			duration: 4,
-			ease: "power2.out",
-			stagger: 0.2
-		}, 3)
-
-	}, {scope: containerRef})
-
 	return (
-		<div ref={containerRef} id="intro" className="relative h-dvh w-full overflow-hidden">
+		<div id="intro" className="relative h-dvh w-full overflow-hidden">
 			{/* Beams Background */}
 			<div className="absolute inset-0 z-0">
 				<Beams

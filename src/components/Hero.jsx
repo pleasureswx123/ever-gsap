@@ -416,28 +416,6 @@ const Hero = () => {
 		}
 	}, [])
 
-
-	useGSAP(() => {
-		const tl = gsap.timeline({
-			scrollTrigger: {
-				trigger: containerRef.current,
-				start: 'top top',
-				end: 'bottom 10%',
-				// toggleActions: 'play pause reverse pause',
-				pin: true,
-				scrub: true,
-				// markers: true,
-			},
-		});
-		tl.from('.canvas-el', {
-			opacity: 0,
-			duration: 1,
-			ease: 'none',
-		});
-
-	}, { scope: containerRef });
-
-
  return (
 	<>
 		<section ref={containerRef} className="relative w-full h-dvh" id="evermem">

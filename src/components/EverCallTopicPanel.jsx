@@ -49,57 +49,8 @@ export default function EverCallTopic() {
       ))}
     </>
   )
-
-  const containerRef = useRef();
-
-  useGSAP(() => {
-    const TopicTreeTopicTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: 'top top',
-        // end: 'bottom bottom',
-        // toggleActions: 'play pause reverse pause',
-        pin: true,
-        scrub: true,
-        invalidateOnRefresh: true,
-        markers: true,
-      },
-    });
-    // TopicTreeTopicTl.from('#TopicTreeTopic .right-con', {
-    //   opacity: 0.5,
-    //   duration: 2,
-    //   ease: 'expo.out'
-    // });
-    TopicTreeTopicTl.from('#TopicTreeTopic .badge-box', {
-      opacity: 0,
-      scale: 0,
-      duration: 6,
-      ease: 'expo.out',
-    });
-    TopicTreeTopicTl.from('#TopicTreeTopic .topic-title', {
-      opacity: 0,
-      scale: 0,
-      x: -200,
-      duration: 6,
-      ease: 'expo.out',
-    });
-    TopicTreeTopicTl.from('#TopicTreeTopic .topic-description', {
-      opacity: 0,
-      scale: 0,
-      x: -200,
-      duration: 6,
-      ease: 'expo.out',
-    });
-    TopicTreeTopicTl.from('#TopicTreeTopic .topic-row', {
-      opacity: 0,
-      scale: 0,
-      x: -200,
-      duration: 6,
-      ease: 'expo.out',
-    });
-  }, {scope: containerRef});
   return (
-    <div ref={containerRef} className="panel-container w-full h-dvh overflow-hidden">
+    <div id="topicPanel" className="panel-container w-full h-dvh overflow-hidden">
       <PanelContainer
         idName='TopicTreeTopic'
         leftPanel={renderLeftPanel}

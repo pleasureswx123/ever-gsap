@@ -7,7 +7,6 @@ import ScrollIndicator from "./ScrollIndicator";
 import ScrambledText from './ScrambledText';
 
 const CosmosHero = () => {
-  const containerRef = useRef();
   const dynamicWordRef = useRef();
 
   // 动态词语列表 - 模仿 cosmos.so 的风格
@@ -75,32 +74,9 @@ const CosmosHero = () => {
     );
   }, [currentWordIndex]);
 
-  useGSAP(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: 'top top',
-        end: 'bottom 10%',
-        // toggleActions: 'play pause reverse pause',
-        pin: true,
-        scrub: true,
-        // markers: true,
-      },
-    });
-    tl.from('.cosmos-hr-el', {
-      opacity: 0,
-      duration: 1,
-      ease: 'none',
-    });
-
-  }, { scope: containerRef });
-
-
-
   return (
     <>
       <section
-        ref={containerRef}
         id="evercall"
         className="relative h-dvh w-full flex flex-col items-center justify-center overflow-hidden"
       >
