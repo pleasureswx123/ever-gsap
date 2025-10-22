@@ -371,8 +371,19 @@ const Button = ({ variant = "default", size = "sm", className = "", children, ..
 }
 
 export default function Intro() {
+	const containerRef = useRef();
 	useGSAP(() => {
-		const tl = gsap.timeline();
+		const tl = gsap.timeline({
+			scrollTrigger: {
+				trigger: containerRef.current,
+				start: 'top top',
+				end: 'bottom 10%',
+				// toggleActions: 'play pause reverse pause',
+				pin: true,
+				scrub: true,
+				// markers: true,
+			},
+		});
 		// 创建 Badge 动画
 		tl.from(".intro-badge", {
 			opacity: 0,
@@ -417,21 +428,11 @@ export default function Intro() {
 			ease: "power2.out",
 			stagger: 0.2
 		}, 3)
-		ScrollTrigger.create({
-			animation: tl,
-			trigger: '.home-info',
-			start: "top top",
-			// end: 'bottom bottom',
-			toggleActions: "play none reverse",
-			scrub: 2,
-			pin: true,
-			// pinSpacing: false,
-			anticipatePin: 1,
-		})
-	})
+
+	}, {scope: containerRef})
 
 	return (
-		<div id="intro" className="home-info relative h-dvh w-full noisy">
+		<div ref={containerRef} id="intro" className="relative h-dvh w-full overflow-hidden">
 			{/* Beams Background */}
 			<div className="absolute inset-0 z-0">
 				<Beams
@@ -447,7 +448,7 @@ export default function Intro() {
 			</div>
 
 			{/* Hero Content */}
-			<div className="relative z-10 flex h-dvh w-full items-center">
+			<div className="home-info relative z-10 flex h-full w-full items-center">
 				<div className="mx-auto max-w-7xl px-6 lg:px-8">
 					<div className="mx-auto max-w-4xl text-center">
 						{/* Badge */}

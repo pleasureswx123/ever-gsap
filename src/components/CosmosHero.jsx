@@ -75,18 +75,39 @@ const CosmosHero = () => {
     );
   }, [currentWordIndex]);
 
+  useGSAP(() => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: 'top top',
+        end: 'bottom 10%',
+        // toggleActions: 'play pause reverse pause',
+        pin: true,
+        scrub: true,
+        // markers: true,
+      },
+    });
+    tl.from('.cosmos-hr-el', {
+      opacity: 0,
+      duration: 1,
+      ease: 'none',
+    });
+
+  }, { scope: containerRef });
+
+
+
   return (
     <>
       <section
         ref={containerRef}
         id="evercall"
-        className="relative h-dvh w-full flex flex-col items-center justify-center overflow-hidden bg-black"
+        className="relative h-dvh w-full flex flex-col items-center justify-center overflow-hidden"
       >
-        {/* 噪点背景 */}
-        <div className="noisy absolute inset-0" />
-
+        <div className="cosmos-hr-el hidden left-0 right-0 absolute w-0 h-0"></div>
         {/* 主容器 */}
-        <div className="relative z-10 container mx-auto px-5 flex flex-col items-center justify-center min-h-dvh text-center">
+        <div
+          className="relative z-10 container mx-auto px-5 flex flex-col items-center justify-center min-h-dvh text-center">
           {/* 主标题 */}
           <div className="mb-6 md:mb-8">
             <h1 className="cosmos-title text-5xl md:text-7xl lg:text-8xl font-modern-negra leading-tight">
@@ -122,17 +143,18 @@ const CosmosHero = () => {
                 color: "#fff",
                 textAlign: "center",
               }}
-            >EverAI integrates principles of linguistics and psychology to provide intelligent dialogue and long-term memory capabilities for LLM applications. It transforms AI from a mere tool into a genuine emotional companion while reducing Token costs by 80%.
+            >EverAI integrates principles of linguistics and psychology to provide intelligent dialogue and long-term
+              memory capabilities for LLM applications. It transforms AI from a mere tool into a genuine emotional
+              companion while reducing Token costs by 80%.
             </ScrambledText>
           </div>
         </div>
 
         {/* 滚动提示 */}
-        <ScrollIndicator text="Scroll to explore" delay={2} />
+        <ScrollIndicator text="Scroll to explore" delay={2}/>
 
       </section>
     </>
   );
 };
-
 export default CosmosHero;

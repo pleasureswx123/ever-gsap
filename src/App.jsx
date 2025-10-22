@@ -21,6 +21,7 @@ import EverActControl from './components/EverActControl.jsx'
 import AnalysisDashboard from './components/AnalysisDashboard.jsx'
 import EverCallTopicControl from './components/EverCallTopicControl.jsx'
 import EverActRelationalDynamics from './components/EverActRelationalDynamics.jsx'
+import EverCallTopicPanel from './components/EverCallTopicPanel.jsx'
 import {useRef} from "react";
 import {useGSAP} from "@gsap/react";
 
@@ -59,61 +60,10 @@ const App = () => {
 
 		ScrollTrigger.defaults({
 			toggleActions: 'restart pause reverse pause',
+			anticipatePin: 1,
 			// pinSpacing: false,
 		});
 
-		const TopicTreeTopicTl = gsap.timeline({
-			scrollTrigger: {
-				trigger: '#TopicTreeTopic',
-				start: 'top top',
-				// toggleActions: 'play pause reverse pause',
-				pin: true,
-				scrub: true,
-				// markers: true,
-			},
-		});
-		TopicTreeTopicTl.from('#TopicTreeTopic .badge-box', {
-			opacity: 0,
-			scale: 0,
-			duration: 6,
-			ease: 'expo.out',
-		});
-		TopicTreeTopicTl.from('#TopicTreeTopic .topic-title', {
-			opacity: 0,
-			scale: 0,
-			x: -200,
-			duration: 6,
-			ease: 'expo.out',
-		});
-		TopicTreeTopicTl.from('#TopicTreeTopic .topic-description', {
-			opacity: 0,
-			scale: 0,
-			x: -200,
-			duration: 6,
-			ease: 'expo.out',
-		});
-		TopicTreeTopicTl.from('#TopicTreeTopic .topic-row', {
-			opacity: 0,
-			scale: 0,
-			x: -200,
-			duration: 6,
-			ease: 'expo.out',
-		});
-		// gsap.from('#TopicTreeTopic .right-con', {
-		// 	opacity: 1,
-		// 	scale: 0.5,
-		// 	yPercent: -100,
-		// 	duration: 10,
-		// 	ease: 'expo.out',
-		// 	scrollTrigger: {
-		// 		trigger: '#TopicTreeTopic .right-con',
-		// 		start: 'top top',
-		// 		// toggleActions: 'play pause reverse pause',
-		// 		// pin: true,
-		// 		scrub: true,
-		// 		// markers: true,
-		// 	},
-		// });
 
 		const AnalysisDashboardTopicTl = gsap.timeline({
 			scrollTrigger: {
@@ -247,8 +197,6 @@ const App = () => {
 			duration: 6,
 			ease: 'expo.out',
 		});
-		// transform: scaleX(-1);
-		// transform-origin: left top;
 
 		const EverActRelationalDynamicsTl = gsap.timeline({
 			scrollTrigger: {
@@ -309,11 +257,12 @@ const App = () => {
 		});
 	})
  return (
-	<main ref={containerRef} className="relative w-full overflow-x-hidden bg-black">
-		<div className="absolute inset-0 size-full bg-[url('/images/noise.png')]" />
+	<main ref={containerRef} className="relative w-full min-h-dvh overflow-x-hidden bg-black">
+		<div className="absolute h-full w-full inset-0 size-full bg-[url('/images/noise.png')]" />
 		{/*<div className="absolute inset-0"><Bg1></Bg1></div>*/}
-		<div className="relative z-[1]">
+		<div className="relative w-full h-full z-[1]">
 			<Navbar />
+
 			<CosmosHero />
 			<Hero />
 			<Intro />
@@ -321,27 +270,28 @@ const App = () => {
 			<WorkflowDiagram />
 			<EverCallLLMInfo />
 			<EverActControl onClickRight={onClickEverActControlRight} />
-
+			<EverCallTopicPanel />
 			<EverCallTopicControl />
 			<EverActRelationalDynamics onClickRight={onClickEverActRelationalDynamicsRight} />
 
-			<EverCallTopic
-				badge="Topic Control"
-				title="话题控制"
-				description="让对话围绕核心主题有序开展,避免偏离与散漫。"
-				features={[{
-					title: "话题感知",
-					description: "小模型实时识别话题,并持续感知是否发生偏移。"
-				}, {
-					title: "话题选取",
-					description: "实时给出新话题的建议,话题树基于 Z 世代热门话题。"
-				}]}
-			>
-				{/*  话题树组件 */}
-				<div className="">
-					<TopicTree/>
-				</div>
-			</EverCallTopic>
+
+			{/*<EverCallTopic*/}
+			{/*	badge="Topic Control"*/}
+			{/*	title="话题控制"*/}
+			{/*	description=""*/}
+			{/*	features={[{*/}
+			{/*		title: "话题感知",*/}
+			{/*		description: "小模型实时识别话题,并持续感知是否发生偏移。"*/}
+			{/*	}, {*/}
+			{/*		title: "话题选取",*/}
+			{/*		description: "实时给出新话题的建议,话题树基于 Z 世代热门话题。"*/}
+			{/*	}]}*/}
+			{/*>*/}
+			{/*	/!*  话题树组件 *!/*/}
+			{/*	<div className="">*/}
+			{/*		<TopicTree/>*/}
+			{/*	</div>*/}
+			{/*</EverCallTopic>*/}
 			{/*<EverCallTopic2*/}
 			{/*	reverse*/}
 			{/*	badge="Rhythm Control"*/}

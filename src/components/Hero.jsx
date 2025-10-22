@@ -422,6 +422,7 @@ const Hero = () => {
 			scrollTrigger: {
 				trigger: containerRef.current,
 				start: 'top top',
+				end: 'bottom 10%',
 				// toggleActions: 'play pause reverse pause',
 				pin: true,
 				scrub: true,
@@ -430,7 +431,7 @@ const Hero = () => {
 		});
 		tl.from('.canvas-el', {
 			opacity: 0,
-			duration: 20,
+			duration: 1,
 			ease: 'none',
 		});
 
