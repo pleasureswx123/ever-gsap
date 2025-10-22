@@ -33,7 +33,7 @@ const WorkflowDiagram = () => {
       id="workflow"
       className="relative h-dvh w-full"
     >
-      <div className="flex flex-col gap-10 items-center justify-center h-full w-full max-w-4xl m-auto">
+      <div className="flex flex-col gap-10 items-center justify-center h-full w-full max-w-7xl m-auto">
         <div className="text-center mb-4 md:mb-8">
           <h2 className="workflow-title text-4xl md:text-6xl text-gradient mb-6 leading-none">
             对话分析引擎让 ✦ AI ✦ 成为情感陪伴者

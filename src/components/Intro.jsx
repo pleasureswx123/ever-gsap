@@ -388,9 +388,9 @@ export default function Intro() {
 			</div>
 
 			{/* Hero Content */}
-			<div className="home-info relative z-10 flex h-full w-full items-center">
-				<div className="mx-auto max-w-7xl px-6 lg:px-8">
-					<div className="mx-auto max-w-4xl text-center">
+			<div className="home-info relative z-10 flex h-dvh w-full items-center">
+				<div className="w-full mx-auto max-w-7xl">
+					<div className="w-full text-center">
 						{/* Badge */}
 						<div className="intro-badge mb-8 inline-flex items-center rounded-full bg-white/5 backdrop-blur-xl border border-white/10 px-4 py-2 text-sm text-white/90">
 							<Star className="mr-2 h-4 w-4 text-white" />

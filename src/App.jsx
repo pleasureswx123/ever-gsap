@@ -166,7 +166,8 @@ const App = () => {
 		});
 		// 标题动画
 		tl4.from('#workflow .workflow-title', {
-			// opacity: 0,
+			opacity: 0.5,
+			scale: 0.5,
 			y: -200,
 			duration: 2,
 			ease: 'expo.out',
@@ -466,7 +467,6 @@ const App = () => {
 		{/*<div className="absolute inset-0"><Bg1></Bg1></div>*/}
 		<div className="relative w-full h-full z-[1]">
 			<Navbar />
-
 			<CosmosHero />
 			<Hero />
 			<Intro />
@@ -476,7 +476,6 @@ const App = () => {
 			<EverCallTopicPanel />
 			<EverCallTopicControl />
 			<EverActRelationalDynamics onClickRight={onClickEverActRelationalDynamicsRight} />
-
 			<EverCallTopic2
 				reverse
 				badge="Rhythm Control"
@@ -495,7 +494,6 @@ const App = () => {
 					<AnalysisDashboard/>
 				</div>
 			</EverCallTopic2>
-
 		</div>
 
 
