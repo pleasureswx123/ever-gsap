@@ -4,7 +4,7 @@ import { KnowledgeGraph } from './knowledge-graph';
 
 export const GraphEnhancementSection = () => {
   return (
-    <section className="h-screen w-full overflow-hidden flex items-center">
+    <section id="GraphEnhancementSection" className="h-screen w-full overflow-hidden flex items-center">
       <div className="max-w-6xl mx-auto">
         {/* 主标题 */}
         <div className="mb-6">

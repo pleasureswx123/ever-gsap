@@ -156,20 +156,20 @@ export const KnowledgeGraphSection = () => {
   };
 
   return (
-    <section className="h-screen w-full overflow-hidden flex items-center">
+    <section id="KnowledgeGraphSection" className="h-screen w-full overflow-hidden flex items-center">
       <div className="w-full max-w-7xl mx-auto">
         {/* 主标题 */}
         <div className="mb-8">
-          <h2 className="text-4xl font-bold text-white mb-4">
+          <h2 className="title text-4xl font-bold text-white mb-4">
             知识图谱可视化
           </h2>
-          <p className="text-[#9CA3AF] text-lg">
+          <p className="desc text-[#9CA3AF] text-lg">
             探索记忆网络中的复杂关联关系
           </p>
         </div>
 
         {/* 主要内容区域 */}
-        <div className="grid grid-cols-12 gap-6 h-[800px]">
+        <div className="graph-main-con grid grid-cols-12 gap-6 h-[800px]">
           {/* 中央图谱区域 */}
           <div className="col-span-8 bg-[#1A1A1A] rounded-lg border border-[#333333] relative overflow-hidden">
             {/* 顶部工具栏 */}
@@ -192,6 +192,7 @@ export const KnowledgeGraphSection = () => {
 
             {/* 图谱可视化区域 */}
             <div ref={containerRef} className="w-full h-full bg-gradient-to-br from-[#0F0F0F] to-[#1A1A1A]" />
+            <div className="absolute inset-0 opacity-0"></div>
             {!graphReady && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div className="text-center">
@@ -237,18 +238,18 @@ export const KnowledgeGraphSection = () => {
           {/* 右侧统计面板 */}
           <div className="col-span-4 space-y-6">
             {/* 图谱统计 */}
-            <div className="bg-[#1A1A1A] rounded-lg border border-[#333333] p-4">
+            <div className="graph-rightpanel bg-[#1A1A1A] rounded-lg border border-[#333333] p-4">
               <h3 className="text-lg font-bold text-white mb-4">Graph Statistics</h3>
               <div className="space-y-3">
-                <div className="flex justify-between items-center">
+                <div className="graph-row-line flex justify-between items-center">
                   <span className="text-[#9CA3AF] text-sm">Entities</span>
                   <span className="text-white font-semibold">{graphStats.entities}</span>
                 </div>
-                <div className="flex justify-between items-center">
+                <div className="graph-row-line flex justify-between items-center">
                   <span className="text-[#9CA3AF] text-sm">Relations</span>
                   <span className="text-white font-semibold">{graphStats.relations}</span>
                 </div>
-                <div className="flex justify-between items-center">
+                <div className="graph-row-line flex justify-between items-center">
                   <span className="text-[#9CA3AF] text-sm">Density</span>
                   <span className="text-[#93C5FD] font-semibold">{graphStats.density}</span>
                 </div>
@@ -256,13 +257,13 @@ export const KnowledgeGraphSection = () => {
             </div>
 
             {/* 实体类型统计 */}
-            <div className="bg-[#1A1A1A] rounded-lg border border-[#333333] p-4">
+            <div className="graph-rightpanel bg-[#1A1A1A] rounded-lg border border-[#333333] p-4">
               <h3 className="text-lg font-bold text-white mb-4">Entity Types</h3>
               <div className="space-y-3">
                 {entityTypes.map((type, index) => {
                   const Icon = type.icon;
                   return (
-                    <div key={index} className="flex items-center justify-between">
+                    <div key={index} className="graph-row-line flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <Icon
                           className="w-4 h-4"

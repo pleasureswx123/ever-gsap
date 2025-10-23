@@ -372,52 +372,52 @@ const Hero = () => {
     animate()
 
     // Mouse event handlers - 修正坐标映射
-    const handleMouseDown = (e) => {
-      mouseRef.current.isPressed = true
-      mouseRef.current.isRightClick = e.button === 2
-      const rect = canvas.getBoundingClientRect()
-      // 坐标映射:从显示尺寸映射到 canvas 逻辑尺寸
-      mouseRef.current.x = ((e.clientX - rect.left) / rect.width) * rect.width
-      mouseRef.current.y = ((e.clientY - rect.top) / rect.height) * rect.height
-    }
+    // const handleMouseDown = (e) => {
+    //   mouseRef.current.isPressed = true
+    //   mouseRef.current.isRightClick = e.button === 2
+    //   const rect = canvas.getBoundingClientRect()
+    //   // 坐标映射:从显示尺寸映射到 canvas 逻辑尺寸
+    //   mouseRef.current.x = ((e.clientX - rect.left) / rect.width) * rect.width
+    //   mouseRef.current.y = ((e.clientY - rect.top) / rect.height) * rect.height
+    // }
+    //
+    // const handleMouseUp = () => {
+    //   mouseRef.current.isPressed = false
+    //   mouseRef.current.isRightClick = false
+    // }
+    //
+    // const handleMouseMove = (e) => {
+    //   const rect = canvas.getBoundingClientRect()
+    //   // 坐标映射:从显示尺寸映射到 canvas 逻辑尺寸
+    //   mouseRef.current.x = ((e.clientX - rect.left) / rect.width) * rect.width
+    //   mouseRef.current.y = ((e.clientY - rect.top) / rect.height) * rect.height
+    // }
+    //
+    // const handleContextMenu = (e) => {
+    //   e.preventDefault()
+    // }
 
-    const handleMouseUp = () => {
-      mouseRef.current.isPressed = false
-      mouseRef.current.isRightClick = false
-    }
-
-    const handleMouseMove = (e) => {
-      const rect = canvas.getBoundingClientRect()
-      // 坐标映射:从显示尺寸映射到 canvas 逻辑尺寸
-      mouseRef.current.x = ((e.clientX - rect.left) / rect.width) * rect.width
-      mouseRef.current.y = ((e.clientY - rect.top) / rect.height) * rect.height
-    }
-
-    const handleContextMenu = (e) => {
-      e.preventDefault()
-    }
-
-    canvas.addEventListener("mousedown", handleMouseDown)
-    canvas.addEventListener("mouseup", handleMouseUp)
-    canvas.addEventListener("mousemove", handleMouseMove)
-    canvas.addEventListener("contextmenu", handleContextMenu)
+    // canvas.addEventListener("mousedown", handleMouseDown)
+    // canvas.addEventListener("mouseup", handleMouseUp)
+    // canvas.addEventListener("mousemove", handleMouseMove)
+    // canvas.addEventListener("contextmenu", handleContextMenu)
 
     return () => {
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current)
       }
       window.removeEventListener("resize", handleResize)
-      canvas.removeEventListener("mousedown", handleMouseDown)
-      canvas.removeEventListener("mouseup", handleMouseUp)
-      canvas.removeEventListener("mousemove", handleMouseMove)
-      canvas.removeEventListener("contextmenu", handleContextMenu)
+      // canvas.removeEventListener("mousedown", handleMouseDown)
+      // canvas.removeEventListener("mouseup", handleMouseUp)
+      // canvas.removeEventListener("mousemove", handleMouseMove)
+      // canvas.removeEventListener("contextmenu", handleContextMenu)
     }
   }, [])
 
   return (
     <>
       <section ref={containerRef} className="relative w-full h-screen overflow-hidden" id="evermem">
-        <div className="canvas-el hidden left-0 right-0 absolute w-0 h-0"></div>
+        {/*<div className="canvas-el hidden left-0 right-0 absolute w-0 h-0"></div>*/}
         <canvas ref={canvasRef} />
         {/* 滚动提示 */}
         <ScrollIndicator text="Scroll to explore" delay={2} />

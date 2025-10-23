@@ -3,7 +3,7 @@ import { ArrowRight, Database, Sparkles } from 'lucide-react';
 
 export const AdaptiveAlgorithmSection = () => {
   return (
-    <section className="h-screen w-full overflow-hidden flex items-center">
+    <section id="AdaptiveAlgorithmSection" className="h-screen w-full overflow-hidden flex items-center">
       <div className="max-w-6xl mx-auto">
         {/* 主标题 */}
         <div className="text-center mb-24">

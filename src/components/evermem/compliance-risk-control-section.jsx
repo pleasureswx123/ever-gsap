@@ -44,7 +44,7 @@ export const ComplianceRiskControlSection = () => {
   ];
 
   return (
-    <section className="h-screen w-full overflow-hidden flex items-center">
+    <section id="ComplianceRiskControlSection" className="h-screen w-full overflow-hidden flex items-center">
       <div className="max-w-6xl mx-auto">
         {/* 主标题 */}
         <div className="mb-12">
@@ -62,7 +62,7 @@ export const ComplianceRiskControlSection = () => {
               return (
                 <div
                   key={index}
-                  className="bg-[#1A1A1A] rounded-lg p-6 border border-[#333333] hover:bg-[#252525] transition-colors"
+                  className={`left-card-${index + 1} bg-[#1A1A1A] rounded-lg p-6 border border-[#333333] hover:bg-[#252525] transition-colors`}
                 >
                   <div className="flex items-start gap-4">
                     <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-[#1A1A1A] border border-[#333333] flex items-center justify-center">
@@ -89,7 +89,7 @@ export const ComplianceRiskControlSection = () => {
               return (
                 <div
                   key={index}
-                  className="bg-[#1A1A1A] rounded-lg p-6 border border-[#333333] hover:bg-[#252525] transition-colors cursor-pointer group"
+                  className={`right-card-${index + 1} bg-[#1A1A1A] rounded-lg p-6 border border-[#333333] hover:bg-[#252525] transition-colors cursor-pointer group`}
                   style={{
                     borderLeftColor: action.color,
                     borderLeftWidth: '4px',
