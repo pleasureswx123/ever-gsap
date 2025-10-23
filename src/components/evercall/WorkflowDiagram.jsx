@@ -1,0 +1,164 @@
+const WorkflowDiagram = () => {
+
+  // 工作流程数据
+  const workflowSteps = [
+    // 第一行
+    [
+      { id: 1, title: '话题感知', status: '耗时', time: '99ms', state: '完成', color: 'green' },
+      { id: 2, title: '话题选择', status: '耗时', time: '173ms', state: '完成', color: 'green' },
+      { id: 3, title: '节拍控制', status: '耗时', time: '81ms', state: '完成', color: 'green' },
+      { id: 4, title: '行为策略', status: '耗时', time: '144ms', state: '完成', color: 'green' },
+    ],
+    // 第二行
+    [
+      { id: 5, title: '关系管理', status: '耗时', time: '82ms', state: '完成', color: 'green' },
+      { id: 6, title: '提示器由', status: '耗时', time: '191ms', state: '完成', color: 'green' },
+      { id: 7, title: 'Doubao LLM', status: '耗时', time: '140ms', state: '完成', color: 'green' },
+      { id: 8, title: '安全检查', status: '耗时', time: '100ms', state: '完成', color: 'green' },
+    ],
+    // 第三行
+    [
+      { id: 9, title: '质劳检测', status: '等待中', time: '', state: '等待', color: 'gray' },
+      { id: 10, title: '重排序', status: '等待中', time: '', state: '等待', color: 'gray' },
+      { id: 11, title: '输出', status: '耗时', time: '59ms', state: '完成', color: 'green' },
+    ],
+  ];
+
+  return (
+    <section
+      id="workflow"
+      className="relative h-dvh w-full"
+    >
+      <div className="flex flex-col gap-10 items-center justify-center h-full w-full max-w-7xl m-auto">
+        <div className="text-center mb-4 md:mb-8">
+          <h2 className="workflow-title text-4xl md:text-6xl text-gradient mb-6 leading-none">
+            对话分析引擎让 ✦ AI ✦ 成为情感陪伴者
+          </h2>
+          <p className="workflow-title text-center font-modern-negra text-lg md:text-xl text-gray-400 text-gradient">
+            我们的对话分析引擎融合语言学与心理学原理，助力数字人实现更具温度的陪伴，从工具进阶为真正的情感陪伴者
+          </p>
+        </div>
+
+        <div
+          className="workflow-container max-w-6xl relative mx-auto bg-gradient-to-br from-zinc-300 from-10% via-zinc-500 via-30% to-zinc-500 to-90% p-4 rounded-3xl">
+          <div className="noisy"/>
+          {/* 第一行 */}
+          <div className="relative mb-12 md:mb-16">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-8">
+              {workflowSteps[0].map((step, index) => (
+                <div key={step.id} className="relative">
+                  {/* 节点卡片 */}
+                  <div
+                    className="workflow-node relative bg-zinc-900/50 backdrop-blur-sm rounded-2xl p-6 transition-all duration-300">
+                    {/* 状态指示器 */}
+                    <div className="flex items-center gap-2 mb-4">
+                      <div
+                        className={`w-2 h-2 rounded-full ${step.color === 'green' ? 'bg-green-500 status-dot-green' : 'bg-gray-500'}`}/>
+                      <span className="text-base font-sans text-white">{step.title}</span>
+                    </div>
+
+                    {/* 信息 */}
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between items-center">
+                        <span className="text-white">{step.status}</span>
+                        <span className="text-white font-medium">{step.time}</span>
+                      </div>
+                      <div className="text-gray-100">{step.state}</div>
+                    </div>
+                  </div>
+
+                  {/* 水平连接线 */}
+                  {index < workflowSteps[0].length - 1 && (
+                    <div
+                      className="workflow-line hidden md:block absolute top-1/2 -right-4 w-8 h-0.5 bg-gradient-to-r from-zinc-700 to-zinc-800"/>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* 垂直连接线到第二行 */}
+            <div
+              className="workflow-vertical-line hidden md:block absolute left-1/2 -translate-x-1/2 bottom-0 translate-y-full w-0.5 h-12 bg-gradient-to-b from-zinc-700 to-zinc-800"/>
+          </div>
+
+          {/* 第二行 */}
+          <div className="relative mb-12 md:mb-16">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-8">
+              {workflowSteps[1].map((step, index) => (
+                <div key={step.id} className="relative">
+                  {/* 节点卡片 */}
+                  <div
+                    className="workflow-node relative bg-zinc-900/50 backdrop-blur-sm rounded-2xl p-6 transition-all duration-300">
+                    {/* 状态指示器 */}
+                    <div className="flex items-center gap-2 mb-4">
+                      <div
+                        className={`w-2 h-2 rounded-full ${step.color === 'green' ? 'bg-green-500 status-dot-green' : 'bg-gray-500'}`}/>
+                      <span className="text-base font-sans text-white">{step.title}</span>
+                    </div>
+
+                    {/* 信息 */}
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between items-center">
+                        <span className="text-white">{step.status}</span>
+                        <span className="text-white font-medium">{step.time}</span>
+                      </div>
+                      <div className="text-gray-100">{step.state}</div>
+                    </div>
+                  </div>
+
+                  {/* 水平连接线 */}
+                  {index < workflowSteps[1].length - 1 && (
+                    <div
+                      className="workflow-line hidden md:block absolute top-1/2 -right-4 w-8 h-0.5 bg-gradient-to-r from-zinc-700 to-zinc-800"/>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* 垂直连接线到第三行 */}
+            <div
+              className="workflow-vertical-line hidden md:block absolute left-1/2 -translate-x-1/2 bottom-0 translate-y-full w-0.5 h-12 bg-gradient-to-b from-zinc-700 to-zinc-800"/>
+          </div>
+
+          {/* 第三行 */}
+          <div className="relative">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-4xl mx-auto">
+              {workflowSteps[2].map((step, index) => (
+                <div key={step.id} className="relative">
+                  {/* 节点卡片 */}
+                  <div
+                    className="workflow-node relative bg-zinc-900/50 backdrop-blur-sm rounded-2xl p-6 transition-all duration-300">
+                    {/* 状态指示器 */}
+                    <div className="flex items-center gap-2 mb-4">
+                      <div
+                        className={`w-2 h-2 rounded-full ${step.color === 'green' ? 'bg-green-500 status-dot-green' : 'bg-gray-500'}`}/>
+                      <span className="text-base font-sans text-white">{step.title}</span>
+                    </div>
+
+                    {/* 信息 */}
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between items-center">
+                        <span className="text-white">{step.status}</span>
+                        {step.time && <span className="text-white font-medium">{step.time}</span>}
+                      </div>
+                      <div className="text-gray-100">{step.state}</div>
+                    </div>
+                  </div>
+
+                  {/* 水平连接线 */}
+                  {index < workflowSteps[2].length - 1 && (
+                    <div
+                      className="workflow-line hidden md:block absolute top-1/2 -right-4 w-8 h-0.5 bg-gradient-to-r from-zinc-700 to-zinc-800"/>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default WorkflowDiagram;
+
