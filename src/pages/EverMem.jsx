@@ -12,7 +12,6 @@ import { ComplianceRiskControlSection } from "../components/evermem/compliance-r
 import { MemoryDetailsSection } from "../components/evermem/memory-details-section.jsx";
 import KnowledgeGraphSection from "../components/evermem/knowledge-graph-section.jsx";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const EverMem = () => {
   const containerRef = useRef();

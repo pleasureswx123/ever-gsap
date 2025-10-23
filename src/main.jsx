@@ -1,5 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import gsap from "gsap";
+import { ScrollTrigger, SplitText } from "gsap/all";
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import './index.css'
 import App from './App.jsx'
@@ -9,6 +11,8 @@ import EverCall from './pages/EverCall.jsx';
 import EverMem from './pages/EverMem.jsx';
 import Pricing from './pages/Pricing.jsx';
 import About from './pages/About.jsx';
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const router = createBrowserRouter([
   {

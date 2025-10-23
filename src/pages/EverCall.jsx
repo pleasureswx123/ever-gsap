@@ -13,7 +13,6 @@ import EverCallTopicControl from '../components/evercall/EverCallTopicControl.js
 import EverActRelationalDynamics from '../components/evercall/EverActRelationalDynamics.jsx'
 import EverCallTopicPanel from '../components/evercall/EverCallTopicPanel.jsx'
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const EverCall = () => {
 
