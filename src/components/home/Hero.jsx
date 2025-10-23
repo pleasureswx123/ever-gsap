@@ -366,11 +366,11 @@ const Button = ({ variant = "default", size = "sm", className = "", children, ..
   )
 }
 
-export default function Intro() {
+export default function Hero() {
   return (
-    <div id="intro" className="relative h-dvh w-full overflow-hidden">
+    <div id="HomeHero" className="relative min-h-dvh w-full overflow-hidden flex items-center px-8 py-24">
       {/* Beams Background */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-[1]">
         <Beams
           beamWidth={2.5}
           beamHeight={18}
@@ -384,47 +384,43 @@ export default function Intro() {
       </div>
 
       {/* Hero Content */}
-      <div className="home-info relative z-10 flex h-dvh w-full items-center">
-        <div className="w-full mx-auto max-w-7xl">
-          <div className="w-full text-center">
-            {/* Badge */}
-            <div className="intro-badge mb-8 inline-flex items-center rounded-full bg-white/5 backdrop-blur-xl border border-white/10 px-4 py-2 text-sm text-white/90">
-              <Star className="mr-2 h-4 w-4 text-white" />
-              {"Evercall ai engine"}
-            </div>
+      <div className="container mx-auto relative z-[1] text-center flex flex-col items-center justify-center gap-4">
+        {/* Badge */}
+        <div className="intro-badge mb-8 inline-flex items-center rounded-full bg-white/5 backdrop-blur-xl border border-white/10 px-4 py-2 text-sm text-white/90">
+          <Star className="mr-2 h-4 w-4 text-white" />
+          {"Evercall ai engine"}
+        </div>
 
-            {/* Main Heading */}
-            <h1 className="intro-title mb-6 text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
-              EverCall DialogEngine
-            </h1>
-            <h1 className="intro-title mb-6 text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
-              Evermem Engine
-            </h1>
+        {/* Main Heading */}
+        <h1 className="intro-title mb-6 text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+          EverCall DialogEngine
+        </h1>
+        <h1 className="intro-title mb-6 text-4xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+          Evermem Engine
+        </h1>
 
-            {/* Subtitle */}
-            <div className="intro-subtitle text-white will-change-[transform,opacity] mb-10 text-base text-justify sm:text-lg lg:text-xl max-w-3xl mx-auto">
-              EverAI 融合语言学与心理学原理，为 LLM 应用提供智能对话与长期记忆能力，让 AI 从工具变成真正的情感陪伴者，同时降低 80% 的 Token 成本。
-            </div>
+        {/* Subtitle */}
+        <div className="intro-subtitle text-white will-change-[transform,opacity] mb-10 text-base text-justify sm:text-lg lg:text-xl max-w-3xl mx-auto">
+          EverAI 融合语言学与心理学原理，为 LLM 应用提供智能对话与长期记忆能力，让 AI 从工具变成真正的情感陪伴者，同时降低 80% 的 Token 成本。
+        </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-8 max-w-2xl mx-auto">
-              <div className="intro-stat text-center">
-                <div className="text-3xl font-bold text-white mb-2">{"<"}100ms</div>
-                <div className="text-white/60 text-sm">响应速度</div>
-              </div>
-              <div className="intro-stat text-center">
-                <div className="text-3xl font-bold text-white mb-2">69.7%</div>
-                <div className="text-white/60 text-sm">检索准确率</div>
-              </div>
-              <div className="intro-stat text-center">
-                <div className="text-3xl font-bold text-white mb-2">80%</div>
-                <div className="text-white/60 text-sm">Token 节省</div>
-              </div>
-              <div className="intro-stat text-center">
-                <div className="text-3xl font-bold text-white mb-2">4 项</div>
-                <div className="text-white/60 text-sm">发明专利</div>
-              </div>
-            </div>
+        {/* Stats */}
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-8 max-w-2xl mx-auto">
+          <div className="intro-stat text-center">
+            <div className="text-3xl font-bold text-white mb-2">{"<"}100ms</div>
+            <div className="text-white/60 text-sm">响应速度</div>
+          </div>
+          <div className="intro-stat text-center">
+            <div className="text-3xl font-bold text-white mb-2">69.7%</div>
+            <div className="text-white/60 text-sm">检索准确率</div>
+          </div>
+          <div className="intro-stat text-center">
+            <div className="text-3xl font-bold text-white mb-2">80%</div>
+            <div className="text-white/60 text-sm">Token 节省</div>
+          </div>
+          <div className="intro-stat text-center">
+            <div className="text-3xl font-bold text-white mb-2">4 项</div>
+            <div className="text-white/60 text-sm">发明专利</div>
           </div>
         </div>
       </div>

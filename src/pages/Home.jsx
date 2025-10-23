@@ -3,22 +3,15 @@ import {useGSAP} from "@gsap/react";
 import gsap from 'gsap';
 import { ScrollTrigger, SplitText } from "gsap/all";
 
-import Hero from '../components/home/Intro.jsx'
+import Hero from '../components/home/Hero.jsx'
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+// gsap.registerPlugin(ScrollTrigger, SplitText);
 
-const EverCall = () => {
-
+const Home = () => {
   const containerRef = useRef();
-
   useGSAP(() => {
-    ScrollTrigger.defaults({
-      toggleActions: 'restart pause reverse pause',
-      anticipatePin: 1,
-      // pinSpacing: false,
-    });
     // 创建 Badge 动画
-    gsap.from("#intro .intro-badge", {
+    gsap.from("#HomeHero .intro-badge", {
       opacity: 0,
       x: 1000,
       scale: 0.1,
@@ -28,7 +21,7 @@ const EverCall = () => {
       stagger: 0.05,
     }, 0)
     // 创建标题动画 - 字符级别
-    const titleSplit = SplitText.create("#intro .intro-title", {
+    const titleSplit = SplitText.create("#HomeHero .intro-title", {
       type: "chars",
     })
     gsap.from(titleSplit.chars, {
@@ -42,7 +35,7 @@ const EverCall = () => {
       delay: 0.4,
     }, 1)
     // gsap.set(".intro-subtitle", { opacity: 1 });
-    const introSubtitleSplit = SplitText.create("#intro .intro-subtitle", {
+    const introSubtitleSplit = SplitText.create("#HomeHero .intro-subtitle", {
       type: "lines"
     });
     gsap.from(introSubtitleSplit.lines, {
@@ -54,7 +47,7 @@ const EverCall = () => {
       stagger: 0.2
     }, 2)
     // 创建统计数据动画
-    gsap.from("#intro .intro-stat", {
+    gsap.from("#HomeHero .intro-stat", {
       opacity: 0,
       yPercent: 50,
       duration: 4,
@@ -70,4 +63,4 @@ const EverCall = () => {
   )
 }
 
-export default EverCall
+export default Home
