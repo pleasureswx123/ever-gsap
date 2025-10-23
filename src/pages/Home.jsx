@@ -17,18 +17,6 @@ const EverCall = () => {
       anticipatePin: 1,
       // pinSpacing: false,
     });
-    // 第三部分
-    // const tl3 = gsap.timeline({
-    //   scrollTrigger: {
-    //     trigger: '#intro',
-    //     start: 'top top',
-    //     end: 'bottom 10%',
-    //     // toggleActions: 'play pause reverse pause',
-    //     pin: true,
-    //     scrub: true,
-    //     // markers: true,
-    //   },
-    // });
     // 创建 Badge 动画
     gsap.from("#intro .intro-badge", {
       opacity: 0,
