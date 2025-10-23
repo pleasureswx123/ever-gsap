@@ -82,9 +82,9 @@ body {
         }
 
         nav {
-            @apply border-2 border-zinc-800 rounded-full flex justify-center items-center gap-4 px-6 py-4 bg-black;
+            @apply border-2 border-zinc-500 rounded-full flex justify-center items-center gap-4 px-6 py-4 bg-black;
             a {
-                @apply text-nowrap lowercase text-[#7c7c6f] no-underline transition-colors duration-300 ease-in-out text-[0.9rem] leading-[1];
+                @apply text-nowrap lowercase text-[#7c7c6f] text-white/50 no-underline transition-colors duration-300 ease-in-out text-[0.9rem] leading-[1];
             }
         }
     }

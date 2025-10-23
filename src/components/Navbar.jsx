@@ -23,13 +23,16 @@ const Navbar = () => {
  return (
 	<div className="nav-container">
 		<div className="nav-content">
-			<a href="#hero" className="flex items-center gap-2">
-				<img src="/images/ever/logo.png" alt="logo"/>
-			</a>
+			{/*<a href="#hero" className="flex items-center gap-2">*/}
+			{/*	<img src="/images/ever/logo.png" alt="logo"/>*/}
+			{/*</a>*/}
 			<div className="nav-box">
 				<nav>
+					<a className="flex items-center gap-2">
+						<img className="w-25" src="/images/ever/logo.png" alt="logo"/>
+					</a>
 					{navLinks.map((link, index) => (
-						<a key={`${link.id}-${index}`} href={`#${link.id}`}>{link.title}</a>
+						<a className="hover:text-white" key={`${link.id}-${index}`} href={`#${link.id}`}>{link.title}</a>
 					))}
 				</nav>
 			</div>

@@ -1,12 +1,12 @@
 const navLinks = [
- {
-	id: "evermem",
-	title: "home",
- },
-	{
-		id: "intro",
-		title: "intro",
-	},
+ // {
+	// id: "evermem",
+	// title: "home",
+ // },
+	// {
+	// 	id: "intro",
+	// 	title: "intro",
+	// },
 	{
 		id: "evercall",
 		title: "EverCall",
@@ -15,10 +15,10 @@ const navLinks = [
 		id: "evermem",
 		title: "EverMem",
 	},
-	{
-		id: "doc",
-		title: "文档",
-	},
+	// {
+	// 	id: "doc",
+	// 	title: "文档",
+	// },
 ];
 
 const cocktailLists = [
