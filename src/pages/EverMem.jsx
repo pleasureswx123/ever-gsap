@@ -5,8 +5,6 @@ import {useGSAP} from "@gsap/react";
 
 import Navbar from '../components/evermem/Navbar.jsx'
 import Hero from '../components/evermem/Hero.jsx'
-
-
 import { EverMemIntroSection } from '../components/evermem/evermem-intro-section.jsx';
 import SemanticComparisonSection from "../components/evermem/semantic-comparison-section.jsx";
 import { AdaptiveAlgorithmSection } from "../components/evermem/adaptive-algorithm-section.jsx";
@@ -44,13 +42,33 @@ const EverMem = () => {
       ease: 'none',
     });
 
+    const timeline1 = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#EverMemIntroSection',
+        start: 'top top',
+        end: 'bottom 10%',
+        // toggleActions: 'play pause reverse pause',
+        pin: true,
+        scrub: true,
+        // markers: true,
+      },
+    });
+    //
+
   }, { scope: containerRef });
   return (
     <main ref={containerRef} className="relative w-full min-h-dvh overflow-x-hidden bg-black">
       <div className="absolute h-full w-full inset-0 size-full bg-[url('/images/noise.png')]" />
-      <div className="relative w-full h-full z-[1]">
+      <div className="relative w-full h-full z-[2]">
         <Navbar />
         <Hero />
+        <EverMemIntroSection />
+        <SemanticComparisonSection />
+        <AdaptiveAlgorithmSection />
+        <GraphEnhancementSection />
+        <MemoryDetailsSection />
+        <KnowledgeGraphSection />
+        <ComplianceRiskControlSection />
       </div>
     </main>
   )
