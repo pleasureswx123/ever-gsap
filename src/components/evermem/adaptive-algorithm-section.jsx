@@ -3,10 +3,10 @@ import { ArrowRight, Database, Sparkles } from 'lucide-react';
 
 export const AdaptiveAlgorithmSection = () => {
   return (
-    <section id="AdaptiveAlgorithmSection" className="h-screen w-full overflow-hidden flex items-center">
-      <div className="max-w-6xl mx-auto">
+    <section id="AdaptiveAlgorithmSection" className="w-full min-h-dvh flex items-center px-8 py-24">
+      <div className="container mx-auto">
         {/* 主标题 */}
-        <div className="text-center mb-24">
+        <div className="col-center mb-10">
           <h2 className="text-4xl font-bold text-white mb-6">
             自适应增强算法
           </h2>
@@ -16,7 +16,7 @@ export const AdaptiveAlgorithmSection = () => {
         </div>
 
         {/* 对比区域 */}
-        <div className="grid lg:grid-cols-2 gap-12 relative mb-24">
+        <div className="grid lg:grid-cols-2 gap-12 relative">
           {/* 中间箭头 */}
           <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
             <div className="bg-[#1A1A1A] rounded-full p-3 border border-[#333333]">

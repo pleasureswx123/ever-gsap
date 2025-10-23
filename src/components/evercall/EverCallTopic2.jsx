@@ -10,7 +10,7 @@ function Feature({
                    imageSrc
                  }) {
   return (
-    <div className="w-full h-full max-w-7xl mx-auto flex items-center relative">
+    <div className="container mx-auto relative">
       {/* 移动端垂直布局,桌面端水平布局 */}
       <div className="w-full p-4 md:p-8 gap-6 md:gap-8  flex flex-col lg:flex-row items-center">
         {/* 文字内容区 - 移动端全宽,桌面端 2/5 */}
@@ -77,7 +77,7 @@ function Feature({
 }
 
 export default function EverCallTopic2({
-                                         children, BgComponent,
+                                         children,
                                          reverse = false,
                                          badge = 'EverCall DialogEngine',
                                          title,
@@ -85,10 +85,8 @@ export default function EverCallTopic2({
                                          features,
                                          imageSrc
                                        }) {
-  const Bg = BgComponent || null;
   return (
-    <div id="AnalysisTopic" className="w-full h-dvh relative">
-      {Bg && (<div className="absolute inset-0"><Bg/></div>)}
+    <div id="AnalysisTopic" className="w-full min-h-dvh relative px-8 py-24 flex items-center">
       <Feature
         reverse={reverse}
         badge={badge}

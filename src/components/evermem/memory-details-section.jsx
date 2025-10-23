@@ -13,7 +13,7 @@ export const MemoryDetailsSection = () => {
   ];
 
   return (
-    <section id="MemoryDetailsSection" className="h-screen w-full overflow-hidden flex items-center">
+    <section id="MemoryDetailsSection" className="w-full min-h-dvh flex items-center px-8 py-24">
       <div className="max-w-4xl mx-auto">
         {/* 主标题 */}
         <div className="mb-16">

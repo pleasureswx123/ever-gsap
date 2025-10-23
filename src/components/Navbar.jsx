@@ -1,7 +1,29 @@
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react'
+import { Link } from 'react-router-dom';
 
-import { navLinks } from '../../constants/index.js'
+const navLinks = [
+	{
+		id: "",
+		title: "Home",
+	},
+	{
+		id: "evercall",
+		title: "EverCall",
+	},
+	{
+		id: "evermem",
+		title: "EverMem",
+	},
+	{
+		id: "pricing",
+		title: "Pricing",
+	},
+	{
+		id: "about",
+		title: "About",
+	}
+];
 
 const Navbar = () => {
  useGSAP(() => {
@@ -28,11 +50,11 @@ const Navbar = () => {
 			{/*</a>*/}
 			<div className="nav-box">
 				<nav>
-					<a className="flex items-center gap-2">
+					<Link className="flex items-center gap-2" to="/">
 						<img className="w-25" src="/images/ever/logo.png" alt="logo"/>
-					</a>
+					</Link>
 					{navLinks.map((link, index) => (
-						<a className="hover:text-white" key={`${link.id}-${index}`} href={`#${link.id}`}>{link.title}</a>
+						<Link className="hover:text-white" key={`${link.id}-${index}`} to={`/${link.id}`}>{link.title}</Link>
 					))}
 				</nav>
 			</div>

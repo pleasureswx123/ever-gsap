@@ -4,10 +4,10 @@ import { KnowledgeGraph } from './knowledge-graph';
 
 export const GraphEnhancementSection = () => {
   return (
-    <section id="GraphEnhancementSection" className="h-screen w-full overflow-hidden flex items-center">
-      <div className="max-w-6xl mx-auto">
+    <section id="GraphEnhancementSection" className="w-full min-h-dvh flex items-center px-8 py-24">
+      <div className="max-w-5xl mx-auto">
         {/* 主标题 */}
-        <div className="mb-6">
+        <div className="col-center mb-10">
           <h2 className="text-4xl font-bold text-white mb-6">
             图谱增强
           </h2>

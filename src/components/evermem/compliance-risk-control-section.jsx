@@ -44,10 +44,10 @@ export const ComplianceRiskControlSection = () => {
   ];
 
   return (
-    <section id="ComplianceRiskControlSection" className="h-screen w-full overflow-hidden flex items-center">
-      <div className="max-w-6xl mx-auto">
+    <section id="ComplianceRiskControlSection" className="w-full min-h-dvh flex items-center px-8 py-24">
+      <div className="container mx-auto">
         {/* 主标题 */}
-        <div className="mb-12">
+        <div className="col-center mb-10">
           <h2 className="text-4xl font-bold text-white mb-6">
             合规与风控
           </h2>

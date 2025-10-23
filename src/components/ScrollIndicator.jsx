@@ -4,17 +4,17 @@ import gsap from "gsap";
 /**
  * ScrollIndicator 组件
  * 显示一个带有动画的滚动提示
- * 
+ *
  * @param {Object} props - 组件属性
  * @param {string} props.text - 显示的文本，默认为 "Scroll to explore"
  * @param {string} props.className - 额外的 CSS 类名
  * @param {number} props.delay - 动画延迟时间（秒），默认为 2
  * @returns {JSX.Element}
  */
-const ScrollIndicator = ({ 
-  text = "Scroll to explore", 
+const ScrollIndicator = ({
+  text = "Scroll to explore",
   className = "",
-  delay = 2 
+  delay = 2
 }) => {
   useGSAP(() => {
     // 滚动提示动画
@@ -30,7 +30,7 @@ const ScrollIndicator = ({
   }, [delay]);
 
   return (
-    <div className={`absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 z-10 ${className}`}>
+    <div className={`absolute bottom-12 md:bottom-14 left-1/2 -translate-x-1/2 z-10 ${className}`}>
       <div className="scroll-indicator flex flex-col items-center gap-2 text-gray-400">
         <span className="text-xs md:text-sm uppercase tracking-widest">
           {text}

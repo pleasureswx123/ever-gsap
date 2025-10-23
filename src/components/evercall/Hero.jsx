@@ -78,8 +78,8 @@ const Hero = () => {
 
   return (
     <>
-      <div id="evercall" className="w-full h-dvh overflow-hidden">
-        <div className="relative w-full h-full flex items-center">
+      <div id="evercall" className="w-full min-h-dvh overflow-hidden">
+        <div className="relative w-full min-h-dvh flex items-center">
           <div className="absolute inset-0 z-[1]">
             <FaultyTerminal
               scale={3}
@@ -101,7 +101,7 @@ const Hero = () => {
               brightness={0.2}
             />
           </div>
-          <div className="relative z-[2] w-full max-w-7xl mx-auto flex flex-col items-center justify-center">
+          <div className="relative z-[2] w-full flex flex-col items-center justify-center">
 
             <div className="cosmos-hr-el hidden left-0 right-0 absolute w-0 h-0"></div>
             {/* 主容器 */}

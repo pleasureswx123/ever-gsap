@@ -156,10 +156,10 @@ export const KnowledgeGraphSection = () => {
   };
 
   return (
-    <section id="KnowledgeGraphSection" className="h-screen w-full overflow-hidden flex items-center">
-      <div className="w-full max-w-7xl mx-auto">
+    <section id="KnowledgeGraphSection" className="w-full min-h-dvh flex items-center px-8 py-24">
+      <div className="container mx-auto">
         {/* 主标题 */}
-        <div className="mb-8">
+        <div className="col-center mb-4">
           <h2 className="title text-4xl font-bold text-white mb-4">
             知识图谱可视化
           </h2>

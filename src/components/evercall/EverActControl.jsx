@@ -28,8 +28,8 @@ export default function EverActControl({onClickRight}) {
   }
 
   return (
-    <div id="EverActControl" className="w-full h-dvh">
-      <div className="max-w-7xl mx-auto w-full h-full flex items-center">
+    <div id="EverActControl" className="w-full min-h-dvh px-8 py-24 flex items-center">
+      <div className="container mx-auto flex flex-col md:flex-row items-center">
         <div className="EverActControlLeft md:max-w-xl space-y-8 flex items-center">
           <div>
             <h2 className="text-2xl md:text-3xl lg:text-5xl tracking-tighter max-w-xl text-left font-regular mb-4">
@@ -76,7 +76,7 @@ export default function EverActControl({onClickRight}) {
           </div>
         </div>
 
-        <div className="EverActControlRight flex-1 rounded-lg">
+        <div className="EverActControlRight md:flex-1 rounded-lg">
           {/* 行为流程优化组件 */}
           {currentFeature === 0 && (
             <div className="flex items-center justify-center p-4">

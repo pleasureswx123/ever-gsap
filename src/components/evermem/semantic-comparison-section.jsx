@@ -3,10 +3,10 @@ import { ArrowRight, Database, Layers } from 'lucide-react';
 
 export const SemanticComparisonSection = () => {
   return (
-    <section id="SemanticComparisonSection" className="h-screen w-full overflow-hidden flex items-center">
-      <div className="max-w-6xl mx-auto">
+    <section id="SemanticComparisonSection" className="w-full min-h-dvh flex items-center px-8 py-24">
+      <div className="container mx-auto">
         {/* 主标题 */}
-        <div className="text-center mb-24">
+        <div className="col-center mb-10">
           <h2 className="text-4xl font-bold text-white mb-6">
             语义分层组合分类
           </h2>

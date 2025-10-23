@@ -416,7 +416,7 @@ const Hero = () => {
 
   return (
     <>
-      <section ref={containerRef} className="relative w-full h-screen overflow-hidden" id="evermem">
+      <section ref={containerRef} className="relative w-full min-h-dvh overflow-hidden" id="evermem">
         {/*<div className="canvas-el hidden left-0 right-0 absolute w-0 h-0"></div>*/}
         <canvas ref={canvasRef} />
         {/* 滚动提示 */}

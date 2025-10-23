@@ -47,7 +47,7 @@ export default function EverCallTopic() {
     </>
   )
   return (
-    <div id="topicPanel" className="panel-container w-full h-dvh overflow-hidden">
+    <div id="topicPanel" className="panel-container w-full min-h-dvh flex items-center px-8 py-24">
       <PanelContainer
         idName='TopicTreeTopic'
         leftPanel={renderLeftPanel}

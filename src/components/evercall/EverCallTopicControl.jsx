@@ -43,9 +43,9 @@ const features = [
 
 export default function EverCallTopicControl() {
   return (
-    <div id="EverCallTopicControl" className="w-full h-dvh relative">
+    <div id="EverCallTopicControl" className="w-full min-h-dvh relative px-8 py-24 flex items-center">
       <div className="absolute inset-0"><DarkVeil /></div>
-      <div className="relative max-w-7xl mx-auto w-full h-full flex items-center">
+      <div className="relative container mx-auto">
         <div className="w-full flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
           <div className="EverCallTopicControlLeft  md:max-w-xl space-y-8">
             <div

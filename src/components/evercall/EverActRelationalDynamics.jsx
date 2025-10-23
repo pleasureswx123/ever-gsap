@@ -26,9 +26,9 @@ export default function EverActRelationalDynamics({onClickRight}) {
   }
 
   return (
-    <div id="EverActRelationalDynamics" className="w-full h-dvh">
-      <div className="max-w-7xl mx-auto w-full h-full flex items-center">
-        <div className="w-full flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
+    <div id="EverActRelationalDynamics" className="w-full min-h-dvh flex items-center  px-8 py-24">
+      <div className="container mx-auto">
+        <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
           <div className="EverActRelationalDynamicsLeft md:max-w-xl space-y-8 flex items-center">
             <div>
               <h2 className="text-2xl md:text-3xl lg:text-5xl tracking-tighter max-w-xl text-left font-regular mb-4">

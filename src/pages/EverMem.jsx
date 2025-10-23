@@ -3,7 +3,6 @@ import { ScrollTrigger, SplitText } from "gsap/all";
 import {useRef} from "react";
 import {useGSAP} from "@gsap/react";
 
-import Navbar from '../components/evermem/Navbar.jsx'
 import Hero from '../components/evermem/Hero.jsx'
 import { EverMemIntroSection } from '../components/evermem/evermem-intro-section.jsx';
 import SemanticComparisonSection from "../components/evermem/semantic-comparison-section.jsx";
@@ -974,20 +973,16 @@ const EverMem = () => {
 
   }, { scope: containerRef });
   return (
-    <main ref={containerRef} className="relative w-full min-h-dvh overflow-x-hidden bg-black">
-      <div className="absolute h-full w-full inset-0 size-full bg-[url('/images/noise.png')]" />
-      <div className="relative w-full h-full z-[2]">
-        <Navbar />
-        <Hero />
-        <EverMemIntroSection />
-        <SemanticComparisonSection />
-        <AdaptiveAlgorithmSection />
-        <GraphEnhancementSection />
-        <MemoryDetailsSection />
-        <ComplianceRiskControlSection />
-        <KnowledgeGraphSection />
-      </div>
-    </main>
+    <div ref={containerRef}>
+      <Hero />
+      <EverMemIntroSection />
+      <SemanticComparisonSection />
+      <AdaptiveAlgorithmSection />
+      <GraphEnhancementSection />
+      <MemoryDetailsSection />
+      <ComplianceRiskControlSection />
+      <KnowledgeGraphSection />
+    </div>
   )
 }
 

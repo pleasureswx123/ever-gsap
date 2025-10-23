@@ -107,7 +107,7 @@ export default function EverCallLLMInfo() {
     console.log('Animation completed!');
   };
   return (
-    <div id="llminfo" className="w-full h-dvh flex justify-center items-center relative">
+    <div id="llminfo" className="w-full min-h-dvh flex justify-center items-center relative">
       {/*在这里用three.js生成由一个由多个简单的长方形块组成的渐变的具有视觉冲击力的背景效果*/}
       <div className="w-full h-full absolute inset-0">
         <LiquidEther
@@ -129,7 +129,7 @@ export default function EverCallLLMInfo() {
         />
       </div>
 
-      <div className="w-full">
+      <div className="container mx-auto px-8 py-24">
         <div className="flex justify-center items-center">
           <BlurText
             text="LLM直接进行角色扮演很出戏的情况"

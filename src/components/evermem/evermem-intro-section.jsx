@@ -33,8 +33,8 @@ export const EverMemIntroSection = () => {
   ];
 
   return (
-    <section id="EverMemIntroSection" className="h-screen w-full overflow-hidden flex items-center">
-      <div className="max-w-6xl mx-auto w-full">
+    <section id="EverMemIntroSection" className="w-full min-h-dvh px-8 py-24 flex items-center">
+      <div className="container mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* 左侧内容区 */}
           <div className="space-y-8">
