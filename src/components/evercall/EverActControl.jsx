@@ -5,8 +5,10 @@ import { BehaviorOptimization } from "../BehaviorOptimization"
 import { MESEvaluation } from "../MESEvaluation"
 import { StatePerceptionLayer } from "../StatePerceptionLayer"
 import { FeaturesSectionWithHoverEffects } from "../FeaturesSectionWithHoverEffects";
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
 
-export default function EverActControl({onClickRight}) {
+export default function EverActControl() {
   const [currentFeature, setCurrentFeature] = useState(0)
   const features = [
     {
@@ -21,6 +23,46 @@ export default function EverActControl({onClickRight}) {
     },
   ]
 
+  const { contextSafe } = useGSAP(() => {
+    const tl6 = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#EverActControl',
+        start: 'top 70%',
+        end: 'bottom 80%',
+        // toggleActions: 'play pause reverse pause',
+        // pin: true,
+        scrub: true,
+        // markers: true,
+      },
+    });
+    tl6.from('#EverActControl .EverActControlLeft', {
+      opacity: 0,
+      scale: 0,
+      duration: 0.2,
+      // ease: 'expo.out',
+    });
+    tl6.from('#EverActControl .EverActControlRight', {
+      opacity: 0,
+      scale: 0,
+      duration: 0.2,
+      // ease: 'expo.out',
+    });
+  })
+
+  const onClickRight = contextSafe(() => {
+    gsap.from('#EverActControl .EverActControlRight', {
+      opacity: 0,
+      scale: 0,
+      duration: 6,
+      ease: 'expo.out',
+    });
+    gsap.to('#EverActControl .EverActControlRight', {
+      opacity: 1,
+      scale: 1,
+      duration: 6,
+      ease: 'expo.out',
+    });
+  })
   // 手动切换功能
   const handleFeatureClick = (index) => {
     setCurrentFeature(index)

@@ -2,6 +2,8 @@ import {Check} from "lucide-react";
 import {cn} from "@/lib/utils";
 import {TopicDetailCard} from "../TopicDetailCard";
 import DarkVeil from '../DarkVeil';
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
 
 const features = [
   {
@@ -42,6 +44,54 @@ const features = [
 ]
 
 export default function EverCallTopicControl() {
+  useGSAP(() => {
+    const tl8 = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#EverCallTopicControl',
+        start: 'top center',
+        end: 'bottom 80%',
+        // toggleActions: 'play pause pause pause',
+        // pin: true,
+        scrub: true,
+        // markers: true,
+      },
+    });
+    tl8.set('.EverCallTopicControlLeft', {
+      yPercent: -100,
+      opacity: 0,
+      scale: 0.5,
+      duration: 0.2,
+      transformOrigin: 'right top',
+    });
+    tl8.set('.EverCallTopicControlRight', {
+      yPercent: -100,
+      opacity: 0,
+      scale: 0.5,
+      duration: 0.2,
+      transformOrigin: 'left top',
+    }, '<');
+    tl8.from('.EverCallTopicControlLeft', {
+      yPercent: -100,
+      opacity: 0,
+      scale: 0.5,
+      rotate: -45,
+      duration: 0.2,
+      ease: 'expo.out',
+    }, '<');
+    tl8.to('.EverCallTopicControlLeft', {
+      skewY: 5,
+      duration: 0.2,
+      ease: 'expo.out',
+    }, '<')
+    tl8.from('.EverCallTopicControlRight', {
+      yPercent: -100,
+      opacity: 0.5,
+      scale: 0.5,
+      duration: 0.2,
+      rotate: -180,
+      ease: 'expo.out',
+    }, '<');
+  })
   return (
     <div id="EverCallTopicControl" className="w-full min-h-dvh relative px-8 py-24 flex items-center">
       <div className="absolute inset-0"><DarkVeil /></div>

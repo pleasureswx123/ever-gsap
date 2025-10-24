@@ -3,8 +3,10 @@ import React, {useState} from "react"
 import { cn } from "@/lib/utils"
 import { RelationshipScoreTracker } from "../RelationshipScoreTracker";
 import { ScoreCalculationPanel } from "../ScoreCalculationPanel";
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
 
-export default function EverActRelationalDynamics({onClickRight}) {
+export default function EverActRelationalDynamics() {
   const [currentFeature, setCurrentFeature] = useState(0)
   const features = [
     {
@@ -19,6 +21,52 @@ export default function EverActRelationalDynamics({onClickRight}) {
     },
   ]
 
+  const { contextSafe } = useGSAP(() => {
+    const tl9 = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#EverActRelationalDynamics',
+        start: 'top center',
+        end: 'bottom 80%',
+        // toggleActions: 'play pause pause pause',
+        // pin: true,
+        scrub: true,
+        markers: true,
+      },
+    });
+    tl9.set('#EverActRelationalDynamics .EverActRelationalDynamicsLeft', {
+      transformOrigin: 'right top',
+    })
+    tl9.set('#EverActRelationalDynamics .EverActRelationalDynamicsRight', {
+      transformOrigin: 'left top',
+    })
+    tl9.from('#EverActRelationalDynamics .EverActRelationalDynamicsLeft', {
+      scaleX: -1,
+      opacity: 0,
+      duration: 2,
+      ease: 'expo.out',
+    })
+    tl9.from('#EverActRelationalDynamics .EverActRelationalDynamicsRight', {
+      scaleX: -1,
+      opacity: 0,
+      duration: 2,
+      ease: 'expo.out',
+    })
+  })
+
+  const onClickRight = contextSafe(() => {
+    gsap.from('#EverActRelationalDynamics .EverActRelationalDynamicsRight', {
+      scaleX: -1,
+      opacity: 0,
+      duration: 2,
+      ease: 'expo.out',
+    })
+    gsap.to('#EverActRelationalDynamics .EverActRelationalDynamicsRight', {
+      scaleX: 1,
+      opacity: 1,
+      duration: 2,
+      ease: 'expo.out',
+    })
+  })
   // 手动切换功能
   const handleFeatureClick = (index) => {
     setCurrentFeature(index)

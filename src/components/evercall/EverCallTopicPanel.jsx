@@ -2,6 +2,8 @@ import PanelContainer from '../PanelContainer.jsx'
 import TopicTree from '../TopicTree.jsx'
 import {Check} from "lucide-react";
 import {Badge} from "../ui/badge";
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
 
 export default function EverCallTopic() {
   const features = [{
@@ -46,8 +48,55 @@ export default function EverCallTopic() {
       ))}
     </>
   )
+
+  useGSAP(() => {
+    const tl7 = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#topicPanel',
+        start: 'top center',
+        // end: 'bottom bottom',
+        // toggleActions: 'play pause reverse pause',
+        // pin: true,
+        scrub: true,
+        // invalidateOnRefresh: true,
+        // markers: true,
+      },
+    });
+    tl7.from('#topicPanel .right-con', {
+      opacity: 0.5,
+      duration: 0.2,
+      ease: 'expo.out'
+    });
+    tl7.from('#topicPanel .badge-box', {
+      opacity: 0,
+      scale: 0,
+      duration: 0.2,
+      ease: 'expo.out',
+    }, '<');
+    tl7.from('#topicPanel .topic-title', {
+      opacity: 0,
+      scale: 0,
+      x: -200,
+      duration: 0.2,
+      ease: 'expo.out',
+    }, '<');
+    tl7.from('#topicPanel .topic-description', {
+      opacity: 0,
+      scale: 0,
+      x: -200,
+      duration: 0.2,
+      ease: 'expo.out',
+    }, '<');
+    tl7.from('#topicPanel .topic-row', {
+      opacity: 0,
+      scale: 0,
+      x: -200,
+      duration: 0.2,
+      ease: 'expo.out',
+    }, '<');
+  })
   return (
-    <div id="topicPanel" className="panel-container w-full min-h-dvh flex items-center px-8 py-24">
+    <div id="topicPanel" className="panel-container relative w-full min-h-dvh flex items-center px-8 py-24">
       <PanelContainer
         idName='TopicTreeTopic'
         leftPanel={renderLeftPanel}

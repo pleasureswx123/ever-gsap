@@ -1,9 +1,139 @@
 import React from 'react';
 import { ArrowRight, Database, Sparkles } from 'lucide-react';
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
+import {SplitText} from "gsap/all";
 
 export const AdaptiveAlgorithmSection = () => {
+  useGSAP(() => {
+    const timeline3 = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#AdaptiveAlgorithmSection',
+        start: 'top center',
+        end: 'bottom 70%',
+        // toggleActions: 'play pause reverse pause',
+        // pin: true,
+        scrub: true,
+        // markers: true,
+      },
+    });
+    // AdaptiveAlgorithmSection 动画
+    const aaTitleSelector = "#AdaptiveAlgorithmSection .text-center h2";
+    const aaSubtitleSelector = "#AdaptiveAlgorithmSection .text-center p";
+    const aaArrowSelector = "#AdaptiveAlgorithmSection .grid > .absolute";
+    const aaLeftCardSelector = "#AdaptiveAlgorithmSection .grid > div:nth-child(2)";
+    const aaRightCardSelector = "#AdaptiveAlgorithmSection .grid > div:nth-child(3)";
+
+    // 左/右卡片内元素
+    const aaLeftHeader = `${aaLeftCardSelector} .flex.items-center`;
+    const aaLeftDescLines = `${aaLeftCardSelector} .space-y-6.mb-8 p`;
+    const aaLeftBulletItems = `${aaLeftCardSelector} .bg-black .space-y-6 > div`;
+
+    const aaRightHeader = `${aaRightCardSelector} .flex.items-center`;
+    const aaRightHeaderIcon = `${aaRightHeader} svg`;
+    const aaRightDescLines = `${aaRightCardSelector} .space-y-6.mb-8 p`;
+    const aaRightBulletItems = `${aaRightCardSelector} .bg-black .space-y-6 > div`;
+
+    // 文本拆分（标题字符/副标题行）
+    const aaTitleSplit = SplitText.create(aaTitleSelector, { type: "chars" });
+    const aaSubtitleSplit = SplitText.create(aaSubtitleSelector, { type: "lines" });
+
+    timeline3
+      // 顶部标题/副标题
+      .from(aaTitleSplit.chars, {
+        opacity: 0,
+        y: 60,
+        duration: 1.6,
+        ease: "expo.out",
+        stagger: 0.02,
+      }, 0)
+      .from(aaSubtitleSplit.lines, {
+        opacity: 0,
+        y: 30,
+        duration: 1.2,
+        ease: "power2.out",
+        stagger: 0.08,
+      }, 0.2)
+      // 卡片对向进入 + 箭头徽章
+      .from(aaLeftCardSelector, {
+        opacity: 0,
+        x: -160,
+        skewX: 10,
+        duration: 1.6,
+        ease: "expo.out",
+      }, 0.35)
+      .from(aaRightCardSelector, {
+        opacity: 0,
+        x: 160,
+        skewX: -10,
+        duration: 1.6,
+        ease: "expo.out",
+      }, 0.4)
+      .from(aaArrowSelector, {
+        opacity: 0,
+        scale: 0,
+        rotate: -90,
+        duration: 1.2,
+        ease: "back.out(1.7)",
+      }, 0.55)
+      // 左卡片细节
+      .from(aaLeftHeader, {
+        opacity: 0,
+        y: -16,
+        duration: 0.8,
+        ease: "power2.out",
+      }, 0.6)
+      .from(aaLeftDescLines, {
+        opacity: 0,
+        y: 18,
+        duration: 1,
+        ease: "power2.out",
+        stagger: 0.08,
+      }, 0.7)
+      .from(aaLeftBulletItems, {
+        opacity: 0,
+        x: -24,
+        duration: 0.9,
+        ease: "power2.out",
+        stagger: 0.12,
+      }, 0.9)
+      // 右卡片细节
+      .from(aaRightHeader, {
+        opacity: 0,
+        y: -16,
+        duration: 0.8,
+        ease: "power2.out",
+      }, 0.6)
+      .from(aaRightDescLines, {
+        opacity: 0,
+        y: 18,
+        duration: 1,
+        ease: "power2.out",
+        stagger: 0.08,
+      }, 0.75)
+      .from(aaRightBulletItems, {
+        opacity: 0,
+        x: 24,
+        duration: 0.9,
+        ease: "power2.out",
+        stagger: 0.12,
+      }, 0.95)
+      // 右卡片强化高光（强调“增强”）
+      .fromTo(aaRightCardSelector,
+        { boxShadow: "0 0 0 0 rgba(147,197,253,0)" },
+        { boxShadow: "0 0 32px 0 rgba(147,197,253,0.18)", duration: 1, ease: "power1.out" },
+        1.0
+      )
+      .from(aaRightHeaderIcon, {
+        rotate: 180,
+        scale: 0.8,
+        transformOrigin: "center",
+        duration: 0.8,
+        ease: "back.out(1.7)",
+      }, 0.9)
+  })
   return (
-    <section id="AdaptiveAlgorithmSection" className="w-full min-h-dvh flex items-center px-8 py-24">
+    <section id="AdaptiveAlgorithmSection" className="w-full min-h-dvh relative flex items-center px-8 py-24">
       <div className="container mx-auto">
         {/* 主标题 */}
         <div className="col-center mb-10">

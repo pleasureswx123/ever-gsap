@@ -1,9 +1,155 @@
 import React from 'react';
 import { ArrowRight, Database, Layers } from 'lucide-react';
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
+import {SplitText} from "gsap/all";
 
 export const SemanticComparisonSection = () => {
+  useGSAP(() => {
+    const timeline2 = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#SemanticComparisonSection',
+        start: 'top center',
+        end: 'bottom 70%',
+        // toggleActions: 'play pause reverse pause',
+        // pin: true,
+        scrub: true,
+        // markers: true,
+      },
+    });
+    // SemanticComparisonSection 动画
+    const scTitleSelector = "#SemanticComparisonSection .text-center h2";
+    const scSubtitleSelector = "#SemanticComparisonSection .text-center p";
+    const scArrowSelector = "#SemanticComparisonSection .grid > .absolute";
+    const scLeftCardSelector = "#SemanticComparisonSection .grid > div:nth-child(2)";
+    const scRightCardSelector = "#SemanticComparisonSection .grid > div:nth-child(3)";
+
+    // 左/右卡片内元素
+    const scLeftHeader = `${scLeftCardSelector} .flex.items-center`;
+    const scLeftDescLines = `${scLeftCardSelector} .space-y-6 p`;
+    const scLeftBullets = `${scLeftCardSelector} .space-y-4 > div`;
+    const scLeftCodeTitle = `${scLeftCardSelector} .bg-black .text-xs`;
+    const scLeftCodeLines = `${scLeftCardSelector} .font-mono > div`;
+
+    const scRightHeader = `${scRightCardSelector} .flex.items-center`;
+    const scRightDescLines = `${scRightCardSelector} .space-y-6 p`;
+    const scRightBullets = `${scRightCardSelector} .space-y-4 > div`;
+    const scRightCodeTitle = `${scRightCardSelector} .bg-black .text-xs`;
+    const scRightCodeLines = `${scRightCardSelector} .font-mono > div`;
+
+    // 文本拆分（标题字符/副标题行）
+    const scTitleSplit = SplitText.create(scTitleSelector, { type: "chars" });
+    const scSubtitleSplit = SplitText.create(scSubtitleSelector, { type: "lines" });
+
+    timeline2
+      // 顶部标题/副标题
+      .from(scTitleSplit.chars, {
+        opacity: 0,
+        y: 60,
+        duration: 1.6,
+        ease: "expo.out",
+        stagger: 0.02,
+      }, 0)
+      .from(scSubtitleSplit.lines, {
+        opacity: 0,
+        y: 30,
+        duration: 1.2,
+        ease: "power2.out",
+        stagger: 0.1,
+      }, 0.2)
+      // 左右卡片对向进入 + 中间箭头标识
+      .from(scLeftCardSelector, {
+        opacity: 0,
+        x: -150,
+        skewX: 8,
+        duration: 1.6,
+        ease: "expo.out",
+      }, 0.3)
+      .from(scRightCardSelector, {
+        opacity: 0,
+        x: 150,
+        skewX: -8,
+        duration: 1.6,
+        ease: "expo.out",
+      }, 0.35)
+      .from(scArrowSelector, {
+        opacity: 0,
+        scale: 0,
+        rotate: 90,
+        duration: 1.2,
+        ease: "back.out(1.7)",
+      }, 0.5)
+      // 左卡片细节
+      .from(scLeftHeader, {
+        opacity: 0,
+        y: -20,
+        duration: 0.8,
+        ease: "power2.out",
+      }, 0.6)
+      .from(scLeftDescLines, {
+        opacity: 0,
+        y: 20,
+        duration: 1,
+        ease: "power2.out",
+        stagger: 0.08,
+      }, 0.7)
+      .from(scLeftBullets, {
+        opacity: 0,
+        x: -20,
+        duration: 0.8,
+        ease: "power2.out",
+        stagger: 0.1,
+      }, 0.9)
+      .from(scLeftCodeTitle, {
+        opacity: 0,
+        y: 10,
+        duration: 0.6,
+        ease: "power2.out",
+      }, 1.0)
+      .from(scLeftCodeLines, {
+        opacity: 0,
+        x: -10,
+        duration: 0.8,
+        ease: "power2.out",
+        stagger: 0.06,
+      }, 1.05)
+      // 右卡片细节
+      .from(scRightHeader, {
+        opacity: 0,
+        y: -20,
+        duration: 0.8,
+        ease: "power2.out",
+      }, 0.6)
+      .from(scRightDescLines, {
+        opacity: 0,
+        y: 20,
+        duration: 1,
+        ease: "power2.out",
+        stagger: 0.08,
+      }, 0.75)
+      .from(scRightBullets, {
+        opacity: 0,
+        x: 20,
+        duration: 0.8,
+        ease: "power2.out",
+        stagger: 0.1,
+      }, 0.9)
+      .from(scRightCodeTitle, {
+        opacity: 0,
+        y: 10,
+        duration: 0.6,
+        ease: "power2.out",
+      }, 1.0)
+      .from(scRightCodeLines, {
+        opacity: 0,
+        x: 10,
+        duration: 0.8,
+        ease: "power2.out",
+        stagger: 0.06,
+      }, 1.05)
+  })
   return (
-    <section id="SemanticComparisonSection" className="w-full min-h-dvh flex items-center px-8 py-24">
+    <section id="SemanticComparisonSection" className="w-full min-h-dvh relative flex items-center px-8 py-24">
       <div className="container mx-auto">
         {/* 主标题 */}
         <div className="col-center mb-10">

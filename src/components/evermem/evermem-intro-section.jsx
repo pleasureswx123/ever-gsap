@@ -1,5 +1,8 @@
 import React from 'react';
 import { Users, Bot, Heart } from 'lucide-react';
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
+import {SplitText} from "gsap/all";
 
 export const EverMemIntroSection = () => {
   const features = [
@@ -32,8 +35,76 @@ export const EverMemIntroSection = () => {
     },
   ];
 
+  useGSAP(() => {
+    const timeline1 = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#EverMemIntroSection',
+        start: 'top center',
+        end: 'bottom 70%',
+        // toggleActions: 'play pause reverse pause',
+        // pin: true,
+        scrub: true,
+        // markers: true,
+      },
+    });
+    // EverMemIntroSection 动画
+    const badgeSelector = "#EverMemIntroSection .inline-block span";
+    const titleSelector = "#EverMemIntroSection h1";
+    const descSelector = "#EverMemIntroSection p";
+    const featuresSelector = "#EverMemIntroSection .space-y-6 > div";
+    const useCaseTitleSelector = "#EverMemIntroSection h3.text-2xl";
+    const useCaseCardSelector = "#EverMemIntroSection .grid.grid-cols-3 > div";
+
+    // 文本拆分（字符/行）
+    const introTitleSplit = SplitText.create(titleSelector, { type: "chars" });
+    const introDescSplit = SplitText.create(descSelector, { type: "lines" });
+
+    // 动画时间线（与滚动联动）
+    timeline1
+      .from(badgeSelector, {
+        opacity: 0,
+        y: -20,
+        duration: 1,
+        ease: "power2.out",
+      }, 0)
+      .from(introTitleSplit.chars, {
+        opacity: 0,
+        y: 80,
+        duration: 2,
+        ease: "expo.out",
+        stagger: 0.02,
+      }, 0.2)
+      .from(introDescSplit.lines, {
+        opacity: 0,
+        y: 40,
+        duration: 1.2,
+        ease: "power2.out",
+        stagger: 0.1,
+      }, 0.7)
+      .from(featuresSelector, {
+        opacity: 0,
+        x: -60,
+        duration: 1.2,
+        ease: "power2.out",
+        stagger: 0.15,
+      }, 1.0)
+      .from(useCaseTitleSelector, {
+        opacity: 0,
+        y: 30,
+        duration: 0.8,
+        ease: "power2.out",
+      }, 0.6)
+      .from(useCaseCardSelector, {
+        opacity: 0,
+        y: 40,
+        duration: 1.2,
+        ease: "power2.out",
+        stagger: 0.1,
+      }, 0.9)
+  })
+
   return (
-    <section id="EverMemIntroSection" className="w-full min-h-dvh px-8 py-24 flex items-center">
+    <section id="EverMemIntroSection" className="w-full min-h-dvh px-8 relative py-24 flex items-center">
       <div className="container mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* 左侧内容区 */}

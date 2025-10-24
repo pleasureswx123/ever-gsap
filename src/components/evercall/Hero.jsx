@@ -75,7 +75,6 @@ const Hero = () => {
       }
     );
   }, [currentWordIndex]);
-
   return (
     <>
       <div id="evercall" className="w-full min-h-dvh overflow-hidden">

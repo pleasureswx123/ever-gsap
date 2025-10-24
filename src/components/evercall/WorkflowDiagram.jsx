@@ -1,3 +1,6 @@
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
+
 const WorkflowDiagram = () => {
 
   // 工作流程数据
@@ -23,6 +26,60 @@ const WorkflowDiagram = () => {
       { id: 11, title: '输出', status: '耗时', time: '59ms', state: '完成', color: 'green' },
     ],
   ];
+  useGSAP(() => {
+    const tl4 = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#workflow',
+        start: 'top 20%',
+        end: 'bottom bottom',
+        // toggleActions: 'play pause reverse pause',
+        // pin: true,
+        scrub: true,
+        // markers: true,
+      },
+    });
+    // 标题动画
+    tl4.from('#workflow .workflow-title', {
+      opacity: 0,
+      duration: 2,
+      ease: 'expo.out',
+    });
+    tl4.add("workflow")
+    // 节点依次出现动画
+    tl4.from('#workflow .workflow-container', {
+      opacity: 0,
+      // skewY: 60,
+      skewX: 60,
+      transformOrigin: 'center center',
+      duration: 0.5,
+      ease: 'expo.out',
+    });
+    tl4.to('#workflow .workflow-container', {
+      opacity: 1,
+      // skewY: 0,
+      skewX: 0,
+      transformOrigin: 'center center',
+      duration: 0.2,
+      ease: 'expo.out',
+    });
+    tl4.to('#workflow .workflow-node', {
+      opacity: 1,
+      scale: 1,
+      duration: 0.2,
+      stagger: 0.2,
+      ease: 'expo.out',
+    }, 'workflow');
+    // 状态指示器脉冲动画
+    gsap.to('#workflow .status-dot-green', {
+      scale: 1.2,
+      opacity: 0.6,
+      duration: 0.2,
+      repeat: -1,
+      yoyo: true,
+      ease: 'power1.inOut',
+      stagger: 0.2
+    });
+  })
 
   return (
     <section

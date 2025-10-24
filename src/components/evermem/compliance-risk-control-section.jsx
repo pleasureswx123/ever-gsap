@@ -1,5 +1,8 @@
 import React from 'react';
 import { Shield, Settings, FileText, Lock, UserCheck, Database, BarChart3 } from 'lucide-react';
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
+import {SplitText} from "gsap/all";
 
 export const ComplianceRiskControlSection = () => {
   const features = [
@@ -42,6 +45,258 @@ export const ComplianceRiskControlSection = () => {
       color: '#0F766E',
     },
   ];
+
+  useGSAP(() => {
+
+    const timeline6 = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#ComplianceRiskControlSection',
+        start: 'top center',
+        end: 'bottom 80%',
+        // toggleActions: 'play pause reverse pause',
+        // pin: true,
+        scrub: true,
+        // markers: true,
+      },
+    });
+    // ComplianceRiskControlSection 动画
+    const crcTitleSelector = "#ComplianceRiskControlSection .mb-12 h2";
+
+    const crcLeftCard1 = '.left-card-1';
+    const crcLeftCard2 = '.left-card-2';
+    const crcLeftCard3 = '.left-card-3';
+
+    const crcRightAction1 = '.right-card-1';
+    const crcRightAction2 = '.right-card-2';
+    const crcRightAction3 = '.right-card-3';
+    const crcRightAction4 = '.right-card-4';
+
+    // 左侧卡片内部元素
+    const crcLeftIconWrap = (card) => `${card} .flex.items-start > div:first-child`;
+    const crcLeftIcon = (card) => `${crcLeftIconWrap(card)} svg`;
+    const crcLeftHeader = (card) => `${card} h3`;
+    const crcLeftDesc = (card) => `${card} p`;
+
+    // 右侧操作内部元素
+    const crcRightIconWrap = (item) => `${item} .flex.items-center > div:first-child`;
+    const crcRightIcon = (item) => `${crcRightIconWrap(item)} svg`;
+    const crcRightLabel = (item) => `${item} p`;
+
+    // 标题字符拆分
+    const crcTitleSplit = SplitText.create(crcTitleSelector, { type: "chars" });
+
+    timeline6
+      // 顶部标题
+      .from(crcTitleSplit.chars, {
+        opacity: 0,
+        y: 60,
+        duration: 1.4,
+        ease: "expo.out",
+        stagger: 0.02,
+      }, 0)
+      // 左侧功能卡片 1
+      .from(crcLeftCard1, {
+        opacity: 0,
+        x: -150,
+        rotateX: -8,
+        transformPerspective: 800,
+        transformOrigin: "left top",
+        duration: 1.1,
+        ease: "expo.out",
+      }, 0.2)
+      .from(crcLeftIconWrap(crcLeftCard1), {
+        scale: 0,
+        rotate: -30,
+        duration: 0.8,
+        ease: "back.out(1.7)",
+      }, "<0.05")
+      .from(crcLeftIcon(crcLeftCard1), {
+        rotate: -90,
+        duration: 0.7,
+        ease: "back.out(1.7)",
+      }, "<")
+      .from(crcLeftHeader(crcLeftCard1), {
+        opacity: 0,
+        y: 14,
+        duration: 0.7,
+        ease: "power2.out",
+      }, "<0.05")
+      .from(crcLeftDesc(crcLeftCard1), {
+        opacity: 0,
+        y: 16,
+        duration: 0.9,
+        ease: "power2.out",
+      }, "<0.05")
+      .fromTo(crcLeftCard1,
+        { boxShadow: "0 0 0 0 rgba(147,197,253,0)" },
+        { boxShadow: "0 0 22px 0 rgba(147,197,253,0.12)", duration: 0.8, ease: "power1.out" },
+        ">-0.2"
+      )
+      // 左侧功能卡片 2
+      .from(crcLeftCard2, {
+        opacity: 0,
+        x: -140,
+        rotateX: -6,
+        transformPerspective: 800,
+        transformOrigin: "left top",
+        duration: 1.1,
+        ease: "expo.out",
+      }, ">-0.2")
+      .from(crcLeftIconWrap(crcLeftCard2), {
+        scale: 0,
+        rotate: -20,
+        duration: 0.8,
+        ease: "back.out(1.7)",
+      }, "<0.05")
+      .from(crcLeftHeader(crcLeftCard2), {
+        opacity: 0,
+        y: 14,
+        duration: 0.7,
+        ease: "power2.out",
+      }, "<0.05")
+      .from(crcLeftDesc(crcLeftCard2), {
+        opacity: 0,
+        y: 16,
+        duration: 0.9,
+        ease: "power2.out",
+      }, "<0.05")
+      .fromTo(crcLeftCard2,
+        { boxShadow: "0 0 0 0 rgba(147,197,253,0)" },
+        { boxShadow: "0 0 22px 0 rgba(147,197,253,0.12)", duration: 0.8, ease: "power1.out" },
+        ">-0.2"
+      )
+      // 左侧功能卡片 3
+      .from(crcLeftCard3, {
+        opacity: 0,
+        x: -140,
+        rotateX: -6,
+        transformPerspective: 800,
+        transformOrigin: "left top",
+        duration: 1.1,
+        ease: "expo.out",
+      }, ">-0.2")
+      .from(crcLeftIconWrap(crcLeftCard3), {
+        scale: 0,
+        rotate: -20,
+        duration: 0.8,
+        ease: "back.out(1.7)",
+      }, "<0.05")
+      .from(crcLeftHeader(crcLeftCard3), {
+        opacity: 0,
+        y: 14,
+        duration: 0.7,
+        ease: "power2.out",
+      }, "<0.05")
+      .from(crcLeftDesc(crcLeftCard3), {
+        opacity: 0,
+        y: 16,
+        duration: 0.9,
+        ease: "power2.out",
+      }, "<0.05")
+      .fromTo(crcLeftCard3,
+        { boxShadow: "0 0 0 0 rgba(147,197,253,0)" },
+        { boxShadow: "0 0 24px 0 rgba(147,197,253,0.16)", duration: 0.9, ease: "power1.out" },
+        ">-0.2"
+      )
+      // 右侧合规操作 1
+      .from(crcRightAction1, {
+        opacity: 0,
+        x: 160,
+        rotateY: 10,
+        transformPerspective: 900,
+        transformOrigin: "right center",
+        duration: 1.1,
+        ease: "expo.out",
+      }, 0.25)
+      .from(crcRightIconWrap(crcRightAction1), {
+        scale: 0,
+        rotate: 45,
+        duration: 0.7,
+        ease: "back.out(1.7)",
+      }, "<0.05")
+      .from(crcRightIcon(crcRightAction1), {
+        rotate: 180,
+        duration: 0.7,
+        ease: "back.out(1.7)",
+      }, "<")
+      .from(crcRightLabel(crcRightAction1), {
+        opacity: 0,
+        y: 12,
+        duration: 0.6,
+        ease: "power2.out",
+      }, "<0.05")
+      .fromTo(crcRightAction1,
+        { boxShadow: "0 0 0 0 rgba(147,197,253,0)" },
+        { boxShadow: "0 0 20px 0 rgba(147,197,253,0.12)", duration: 0.8, ease: "power1.out" },
+        ">-0.2"
+      )
+      // 右侧合规操作 2
+      .from(crcRightAction2, {
+        opacity: 0,
+        x: 160,
+        rotateY: 8,
+        transformPerspective: 900,
+        transformOrigin: "right center",
+        duration: 1.0,
+        ease: "expo.out",
+      }, ">-0.2")
+      .from(crcRightIconWrap(crcRightAction2), {
+        scale: 0,
+        rotate: 45,
+        duration: 0.7,
+        ease: "back.out(1.7)",
+      }, "<0.05")
+      .from(crcRightLabel(crcRightAction2), {
+        opacity: 0,
+        y: 12,
+        duration: 0.6,
+        ease: "power2.out",
+      }, "<0.05")
+      // 右侧合规操作 3
+      .from(crcRightAction3, {
+        opacity: 0,
+        x: 160,
+        rotateY: 8,
+        transformPerspective: 900,
+        transformOrigin: "right center",
+        duration: 1.0,
+        ease: "expo.out",
+      }, ">-0.2")
+      .from(crcRightIconWrap(crcRightAction3), {
+        scale: 0,
+        rotate: 45,
+        duration: 0.7,
+        ease: "back.out(1.7)",
+      }, "<0.05")
+      .from(crcRightLabel(crcRightAction3), {
+        opacity: 0,
+        y: 12,
+        duration: 0.6,
+        ease: "power2.out",
+      }, "<0.05")
+      // 右侧合规操作 4
+      .from(crcRightAction4, {
+        opacity: 0,
+        x: 160,
+        rotateY: 8,
+        transformPerspective: 900,
+        transformOrigin: "right center",
+        duration: 1.0,
+        ease: "expo.out",
+      }, ">-0.2")
+      .from(crcRightIconWrap(crcRightAction4), {
+        scale: 0,
+        rotate: 45,
+        duration: 0.7,
+        ease: "back.out(1.7)",
+      }, "<0.05")
+      .from(crcRightLabel(crcRightAction4), {
+        opacity: 0,
+        y: 12,
+        duration: 0.6,
+        ease: "power2.out",
+      }, "<0.05");
+  })
 
   return (
     <section id="ComplianceRiskControlSection" className="w-full min-h-dvh flex items-center px-8 py-24">

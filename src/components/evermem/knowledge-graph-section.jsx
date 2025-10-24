@@ -16,6 +16,8 @@ import {
   Building,
   TestTube
 } from 'lucide-react';
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
 
 export const KnowledgeGraphSection = () => {
   const containerRef = useRef(null);
@@ -154,6 +156,47 @@ export const KnowledgeGraphSection = () => {
     try { g.setLayout?.(layoutCfg); } catch {/* ignore */}
     try { g.layout?.(layoutCfg); } catch {/* ignore */}
   };
+
+  useGSAP(() => {
+    const timeline7 = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#KnowledgeGraphSection',
+        start: 'top center',
+        end: 'bottom bottom',
+        // toggleActions: 'play pause reverse pause',
+        // pin: true,
+        scrub: true,
+        // markers: true,
+      },
+    });
+    timeline7.from('#KnowledgeGraphSection .title', {
+      opacity: 0,
+      duration: 1.5,
+      ease: "power2.out"
+    }).from('#KnowledgeGraphSection .desc', {
+      opacity: 0,
+      duration: 1.5,
+      ease: "power2.out"
+    }).from('#KnowledgeGraphSection .graph-main-con', {
+      x: '-100%',
+      opacity: 0,
+      duration: 1,
+      stagger: 0.2,
+      ease: "power2.out"
+    }).from('#KnowledgeGraphSection .graph-rightpanel', {
+      x: '100%',
+      opacity: 0,
+      duration: 1,
+      stagger: 0.2,
+      ease: "power2.out"
+    }, '<').from('#KnowledgeGraphSection .graph-row-line', {
+      xPercent: '100%',
+      opacity: 0,
+      duration: 1,
+      stagger: 0.2,
+      ease: "power2.out"
+    })
+  })
 
   return (
     <section id="KnowledgeGraphSection" className="w-full min-h-dvh flex items-center px-8 py-24">

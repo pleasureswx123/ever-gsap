@@ -12,6 +12,8 @@ import {
   SquareStack,
   Bot,
 } from "lucide-react";
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
 
 
 export function FeaturesSectionWithHoverEffects() {
@@ -106,6 +108,24 @@ export default function EverCallLLMInfo() {
   const handleAnimationComplete = () => {
     console.log('Animation completed!');
   };
+  useGSAP(() => {
+    const tl5 = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#llminfo',
+        start: 'top center',
+        // toggleActions: 'play pause reverse pause',
+        // pin: true,
+        scrub: true,
+        // markers: true,
+      },
+    });
+    tl5.from('#llminfo .feature-item', {
+      opacity: 0,
+      duration: 2,
+      stagger: 0.2,
+      ease: 'expo.out',
+    });
+  })
   return (
     <div id="llminfo" className="w-full min-h-dvh flex justify-center items-center relative">
       {/*在这里用three.js生成由一个由多个简单的长方形块组成的渐变的具有视觉冲击力的背景效果*/}

@@ -1,8 +1,209 @@
 import React from 'react';
 import { Network, Sparkles, Star, RefreshCw } from 'lucide-react';
 import { KnowledgeGraph } from './knowledge-graph';
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
+import {SplitText} from "gsap/all";
 
 export const GraphEnhancementSection = () => {
+  useGSAP(() => {
+
+    const timeline4 = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#GraphEnhancementSection',
+        start: 'top center',
+        end: 'bottom 80%',
+        // toggleActions: 'play pause reverse pause',
+        // pin: true,
+        scrub: true,
+        // markers: true,
+      },
+    });
+    // GraphEnhancementSection 动画
+    const geTitleSelector = "#GraphEnhancementSection .mb-6 h2";
+    const geCardsSelector = "#GraphEnhancementSection .space-y-8 > div";
+
+    // 四个信息卡片
+    const geCard1 = `${geCardsSelector}:nth-child(1)`;
+    const geCard2 = `${geCardsSelector}:nth-child(2)`;
+    const geCard3 = `${geCardsSelector}:nth-child(3)`;
+    const geCard4 = `${geCardsSelector}:nth-child(4)`;
+
+    // 每张卡片的内部元素（图标容器 / 图标 / 标题 / 段落）
+    const gIconWrap = (card) => `${card} .flex.items-start > div:first-child`;
+    const gIconSvg = (card) => `${gIconWrap(card)} svg`;
+    const gHeader = (card) => `${card} h3`;
+    const gParas = (card) => `${card} p`;
+
+    // 标题字符拆分
+    const geTitleSplit = SplitText.create(geTitleSelector, { type: "chars" });
+
+    timeline4
+      // 主标题入场
+      .from(geTitleSplit.chars, {
+        opacity: 0,
+        y: 60,
+        duration: 1.4,
+        ease: "expo.out",
+        stagger: 0.02,
+      }, 0)
+      // 第一张卡（从左侧卷入 + 轻微俯仰）
+      .from(geCard1, {
+        opacity: 0,
+        x: -140,
+        rotateX: -8,
+        transformPerspective: 800,
+        transformOrigin: "center top",
+        duration: 1.1,
+        ease: "expo.out",
+      }, 0.2)
+      .from(gIconWrap(geCard1), {
+        scale: 0,
+        rotate: -30,
+        duration: 0.8,
+        ease: "back.out(1.7)",
+      }, "<0.05")
+      .from(gIconSvg(geCard1), {
+        rotate: -90,
+        duration: 0.7,
+        ease: "back.out(1.7)",
+      }, "<")
+      .from(gHeader(geCard1), {
+        opacity: 0,
+        y: 16,
+        duration: 0.7,
+        ease: "power2.out",
+      }, "<0.05")
+      .from(gParas(geCard1), {
+        opacity: 0,
+        y: 18,
+        duration: 0.9,
+        ease: "power2.out",
+        stagger: 0.08,
+      }, "<0.05")
+      .fromTo(geCard1,
+        { boxShadow: "0 0 0 0 rgba(147,197,253,0)" },
+        { boxShadow: "0 0 20px 0 rgba(147,197,253,0.12)", duration: 0.8, ease: "power1.out" },
+        ">-0.2"
+      )
+      // 第二张卡（从右侧卷入）
+      .from(geCard2, {
+        opacity: 0,
+        x: 140,
+        rotateX: 8,
+        transformPerspective: 800,
+        transformOrigin: "center top",
+        duration: 1.1,
+        ease: "expo.out",
+      }, ">-0.2")
+      .from(gIconWrap(geCard2), {
+        scale: 0,
+        rotate: 30,
+        duration: 0.8,
+        ease: "back.out(1.7)",
+      }, "<0.05")
+      .from(gIconSvg(geCard2), {
+        rotate: 90,
+        duration: 0.7,
+        ease: "back.out(1.7)",
+      }, "<")
+      .from(gHeader(geCard2), {
+        opacity: 0,
+        y: 16,
+        duration: 0.7,
+        ease: "power2.out",
+      }, "<0.05")
+      .from(gParas(geCard2), {
+        opacity: 0,
+        y: 18,
+        duration: 0.9,
+        ease: "power2.out",
+        stagger: 0.08,
+      }, "<0.05")
+      .fromTo(geCard2,
+        { boxShadow: "0 0 0 0 rgba(147,197,253,0)" },
+        { boxShadow: "0 0 20px 0 rgba(147,197,253,0.12)", duration: 0.8, ease: "power1.out" },
+        ">-0.2"
+      )
+      // 第三张卡（从左侧卷入）
+      .from(geCard3, {
+        opacity: 0,
+        x: -140,
+        rotateX: -8,
+        transformPerspective: 800,
+        transformOrigin: "center top",
+        duration: 1.1,
+        ease: "expo.out",
+      }, ">-0.2")
+      .from(gIconWrap(geCard3), {
+        scale: 0,
+        rotate: -30,
+        duration: 0.8,
+        ease: "back.out(1.7)",
+      }, "<0.05")
+      .from(gIconSvg(geCard3), {
+        rotate: -90,
+        duration: 0.7,
+        ease: "back.out(1.7)",
+      }, "<")
+      .from(gHeader(geCard3), {
+        opacity: 0,
+        y: 16,
+        duration: 0.7,
+        ease: "power2.out",
+      }, "<0.05")
+      .from(gParas(geCard3), {
+        opacity: 0,
+        y: 18,
+        duration: 0.9,
+        ease: "power2.out",
+        stagger: 0.08,
+      }, "<0.05")
+      .fromTo(geCard3,
+        { boxShadow: "0 0 0 0 rgba(147,197,253,0)" },
+        { boxShadow: "0 0 20px 0 rgba(147,197,253,0.12)", duration: 0.8, ease: "power1.out" },
+        ">-0.2"
+      )
+      // 第四张卡（从右侧卷入）
+      .from(geCard4, {
+        opacity: 0,
+        x: 140,
+        rotateX: 8,
+        transformPerspective: 800,
+        transformOrigin: "center top",
+        duration: 1.1,
+        ease: "expo.out",
+      }, ">-0.2")
+      .from(gIconWrap(geCard4), {
+        scale: 0,
+        rotate: 30,
+        duration: 0.8,
+        ease: "back.out(1.7)",
+      }, "<0.05")
+      .from(gIconSvg(geCard4), {
+        rotate: 90,
+        duration: 0.7,
+        ease: "back.out(1.7)",
+      }, "<")
+      .from(gHeader(geCard4), {
+        opacity: 0,
+        y: 16,
+        duration: 0.7,
+        ease: "power2.out",
+      }, "<0.05")
+      .from(gParas(geCard4), {
+        opacity: 0,
+        y: 18,
+        duration: 0.9,
+        ease: "power2.out",
+        stagger: 0.08,
+      }, "<0.05")
+      .fromTo(geCard4,
+        { boxShadow: "0 0 0 0 rgba(147,197,253,0)" },
+        { boxShadow: "0 0 24px 0 rgba(147,197,253,0.16)", duration: 0.9, ease: "power1.out" },
+        ">-0.2"
+      )
+  })
   return (
     <section id="GraphEnhancementSection" className="w-full min-h-dvh flex items-center px-8 py-24">
       <div className="max-w-5xl mx-auto">

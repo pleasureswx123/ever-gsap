@@ -6,6 +6,9 @@ import { Canvas, useFrame } from "@react-three/fiber"
 import { PerspectiveCamera } from "@react-three/drei"
 import { degToRad } from "three/src/math/MathUtils.js"
 import { ArrowRight, Github, Star } from "lucide-react"
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
+import {SplitText} from "gsap/all";
 
 function extendMaterial(BaseMaterial, cfg) {
   const physical = THREE.ShaderLib.physical
@@ -367,8 +370,26 @@ const Button = ({ variant = "default", size = "sm", className = "", children, ..
 }
 
 export default function Hero() {
+  const containerRef = useRef();
+  useGSAP(() => {
+    const q = gsap.utils.selector(containerRef);
+    const tSplit = SplitText.create(q(".intro-title"), {type: "chars"});
+    const sSplit = SplitText.create(q(".intro-subtitle"), {type: "lines"});
+    gsap.timeline()
+      .from(q(".intro-badge"), {opacity: 0, x: -1000, scale: 0.1, duration: 4, clearProps: "all"})
+      .from(tSplit.chars, {opacity: 0, x: -500, y: -500, scale: 0.1, duration: 2, stagger: 0.03}, "<+0.4")
+      .from(sSplit.lines, {opacity: 0, x: 200, y: 200, duration: 2, ease: "expo.out", stagger: 0.2}, "-=0.6")
+      .from(q(".intro-stat"), {
+        opacity: 0,
+        yPercent: 50,
+        ease: "power2.out",
+        duration: 2,
+        stagger: 0.02,
+        clearProps: "all"
+      },"-=1.5")
+  }, {scope: containerRef});
   return (
-    <div id="HomeHero" className="relative min-h-dvh w-full overflow-hidden flex items-center px-8 py-24">
+    <div ref={containerRef} id="HomeHero" className="relative min-h-dvh w-full overflow-hidden flex items-center px-8 py-24">
       {/* Beams Background */}
       <div className="absolute inset-0 z-[1]">
         <Beams
