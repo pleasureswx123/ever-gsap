@@ -1,12 +1,15 @@
 import { BadgeCheck, CalendarClock, CheckCircle2, Database, Users, Brain, BarChart3, Shield, Server, KeyRound, FileText, PlugZap } from "lucide-react";
+import {useGSAP} from "@gsap/react";
+import { useRef } from "react";
+import gsap from "gsap";
 
 function PlanCard({ plan }) {
   const { title, price, subtitle, features, cta, featured } = plan;
   const base = "rounded-2xl border p-6 md:p-8 flex flex-col justify-between h-full";
   const normal = "bg-zinc-900/60 border-zinc-800";
-  const highlight = "bg-green-700/30 border-green-600/60 ring-1 ring-green-500/40";
+  const highlight = "bg-zinc-600/30 border-zinc-600/60 ring-1 ring-zinc-500/40";
   return (
-    <div className={`${base} ${featured ? highlight : normal}`}>
+    <div data-featured={featured ? "true" : "false"} className={`${base} plan-card ${featured ? highlight : normal}`}>
       <div>
         <h3 className="text-2xl font-semibold mb-1">{title}</h3>
         <p className="text-white/70 text-lg mb-4">{price}</p>
@@ -14,16 +17,15 @@ function PlanCard({ plan }) {
           <p className="text-sm text-white/60 border-t border-white/10 pt-4">{subtitle}</p>
         )}
         <ul className="mt-6 space-y-3">
-          {features.map(({ icon: Icon, text }, idx) => (
-            <li key={idx} className="flex items-start gap-3 text-sm text-white/90">
-              {featured ? (
-                <CheckCircle2 className="size-4 mt-0.5 text-emerald-300" />
-              ) : (
-                <Icon className="size-4 mt-0.5 text-white/60" />
-              )}
-              <span className="leading-6">{text}</span>
-            </li>
-          ))}
+          {features.map(({ icon: RawIcon, text }, idx) => {
+            const IconComp = featured ? CheckCircle2 : RawIcon;
+            return (
+              <li key={idx} className="flex items-start gap-3 text-sm text-white/90">
+                <IconComp className={featured ? "size-4 mt-0.5 text-emerald-300" : "size-4 mt-0.5 text-white/60"} />
+                <span className="leading-6">{text}</span>
+              </li>
+            );
+          })}
         </ul>
       </div>
       <button
@@ -104,13 +106,37 @@ export default function Pricing() {
       cta: "Contact Us",
     },
   ];
+  const containerRef = useRef();
+
+  useGSAP(() => {
+    // const tl = gsap.timeline({
+    //   scrollTrigger: {
+    //     trigger: containerRef.current,
+    //     start: 'top center',
+    //     end: 'bottom bottom',
+    //     scrub: true,
+    //     markers: true,
+    //   },
+    // });
+
+    // tl.from('.pricing-badge', { opacity: 0, y: 16, duration: 0.6, ease: 'power2.out' })
+    //   .from('.pricing-title', { opacity: 0, y: 24, duration: 0.8, ease: 'expo.out' }, '<+0.1')
+    //   .from('.plan-card', { opacity: 0, y: 40, duration: 0.6, stagger: 0.15, ease: 'power2.out' }, '<+0.2')
+    //   .fromTo('.plan-card[data-featured="true"]', { scale: 0.96 }, { scale: 1, duration: 0.6, ease: 'expo.out' }, '<');
+
+    gsap.from('.pricing-badge', { opacity: 0, y: 16, duration: 0.6, ease: 'power2.out' })
+    gsap.from('.pricing-title', { opacity: 0, y: 24, duration: 0.8, ease: 'expo.out' })
+    gsap.from('.plan-card', { opacity: 0, y: 40, duration: 0.6, stagger: 0.15, ease: 'power2.out' })
+    gsap.fromTo('.plan-card[data-featured="true"]', { scale: 0.96 }, { scale: 1, duration: 0.6, ease: 'expo.out' });
+
+  }, { scope: containerRef });
 
   return (
-    <section id="pricing" className="relative w-full min-h-dvh flex items-center">
+    <section id="pricing" ref={containerRef} className="relative w-full min-h-dvh flex items-center">
       <div className="container mx-auto px-5 py-40">
         <div className="col-center gap-3 mb-10 md:mb-16">
-          <span className="inline-block rounded-full bg-white text-black px-3 py-1 text-xs font-medium">Pricing</span>
-          <h2 className="text-3xl md:text-5xl font-serif text-center text-white">Simple And Affordable</h2>
+          <span className="pricing-badge inline-block rounded-full bg-white text-black px-3 py-1 text-xs font-medium">Pricing</span>
+          <h2 className="pricing-title text-3xl md:text-5xl font-serif text-center text-white">Simple And Affordable</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 md:gap-7">

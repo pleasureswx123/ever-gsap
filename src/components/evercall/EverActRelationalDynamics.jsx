@@ -30,7 +30,7 @@ export default function EverActRelationalDynamics() {
         // toggleActions: 'play pause pause pause',
         // pin: true,
         scrub: true,
-        markers: true,
+        // markers: true,
       },
     });
     tl9.set('#EverActRelationalDynamics .EverActRelationalDynamicsLeft', {
