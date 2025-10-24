@@ -11,6 +11,7 @@ import EverCall from './pages/EverCall.jsx';
 import EverMem from './pages/EverMem.jsx';
 import Pricing from './pages/Pricing.jsx';
 import About from './pages/About.jsx';
+import Cosmos from './pages/Cosmos.jsx';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -40,8 +41,12 @@ const router = createBrowserRouter([
         element: <Pricing />
       },
       {
-        path: 'about', // 子路由：/about
+        path: 'about',
         element: <About />
+      },
+      {
+        path: 'cosmos',
+        element: <Cosmos />
       }
     ]
   }
