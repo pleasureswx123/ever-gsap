@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import gsap from "gsap";
-import { ScrollTrigger, SplitText } from "gsap/all";
+import { ScrollTrigger, SplitText, InertiaPlugin, ScrambleTextPlugin } from "gsap/all";
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import './index.css'
 import App from './App.jsx'
@@ -13,7 +13,7 @@ import Pricing from './pages/Pricing.jsx';
 import About from './pages/About.jsx';
 import Cosmos from './pages/Cosmos.jsx';
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger, SplitText, InertiaPlugin, ScrambleTextPlugin);
 
 const router = createBrowserRouter([
   {

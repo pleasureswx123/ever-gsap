@@ -1,10 +1,8 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText as GSAPSplitText } from 'gsap/SplitText';
+import { SplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
-
-gsap.registerPlugin(ScrollTrigger, GSAPSplitText, useGSAP);
 
 const Shuffle = ({
                    text,
@@ -97,7 +95,7 @@ const Shuffle = ({
       const build = () => {
         teardown();
 
-        splitRef.current = new GSAPSplitText(el, {
+        splitRef.current = new SplitText(el, {
           type: 'chars',
           charsClass: 'shuffle-char',
           wordsClass: 'shuffle-word',

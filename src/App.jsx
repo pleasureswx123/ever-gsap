@@ -1,13 +1,8 @@
 import { Link, Outlet } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx'
 import Footer from "./components/Footer.jsx";
-import gsap from "gsap";
-import {ScrollTrigger, SplitText} from "gsap/all";
 
 function App() {
-
-	gsap.registerPlugin(ScrollTrigger, SplitText);
-
 	return (
 		<>
 			<Navbar/>
