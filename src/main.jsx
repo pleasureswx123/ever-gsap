@@ -1,11 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import gsap from "gsap";
-import { ScrollTrigger, SplitText, InertiaPlugin, ScrambleTextPlugin } from "gsap/all";
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import './index.css'
-import App from './App.jsx'
 
+import gsap from "gsap";
+import { ScrollTrigger, SplitText, InertiaPlugin, ScrambleTextPlugin } from "gsap/all";
+
+import App from './App.jsx'
 import Home from './pages/Home.jsx';
 import EverCall from './pages/EverCall.jsx';
 import EverMem from './pages/EverMem.jsx';

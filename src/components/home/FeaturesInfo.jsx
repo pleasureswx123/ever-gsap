@@ -1,8 +1,6 @@
 import {Zap, Cpu, Fingerprint, Pencil, Settings2, Sparkles, Shield, Code, Globe, TrendingUp, Lock} from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { FeatureCard } from '@/components/ui/grid-feature-cards';
-import {useGSAP} from "@gsap/react";
-import gsap from "gsap";
+import { FeatureCard } from '../ui/grid-feature-cards';
 
 const features = [
   {

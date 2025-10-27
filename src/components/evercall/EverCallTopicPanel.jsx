@@ -1,9 +1,9 @@
-import PanelContainer from '../PanelContainer.jsx'
-import TopicTree from '../TopicTree.jsx'
 import {Check} from "lucide-react";
-import {Badge} from "../ui/badge";
 import {useGSAP} from "@gsap/react";
 import gsap from "gsap";
+import PanelContainer from '../PanelContainer.jsx'
+import TopicTree from '../TopicTree.jsx'
+import {Badge} from "../ui/badge";
 
 export default function EverCallTopic() {
   const features = [{

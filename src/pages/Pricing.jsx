@@ -1,7 +1,7 @@
-import { BadgeCheck, CalendarClock, CheckCircle2, Database, Users, Brain, BarChart3, Shield, Server, KeyRound, FileText, PlugZap } from "lucide-react";
-import {useGSAP} from "@gsap/react";
 import { useRef } from "react";
+import {useGSAP} from "@gsap/react";
 import gsap from "gsap";
+import { BadgeCheck, CalendarClock, CheckCircle2, Database, Users, Brain, BarChart3, Shield, Server, KeyRound, FileText, PlugZap } from "lucide-react";
 
 function PlanCard({ plan }) {
   const { title, price, subtitle, features, cta, featured } = plan;

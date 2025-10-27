@@ -1,9 +1,9 @@
 import {Check} from "lucide-react";
 import {cn} from "@/lib/utils";
-import {TopicDetailCard} from "../TopicDetailCard";
-import DarkVeil from '../DarkVeil';
 import {useGSAP} from "@gsap/react";
 import gsap from "gsap";
+import {TopicDetailCard} from "../TopicDetailCard";
+import DarkVeil from '../DarkVeil';
 
 const features = [
   {

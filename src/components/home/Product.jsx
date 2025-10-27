@@ -1,11 +1,10 @@
-import {CardSpotlight} from "@/components/ui/card-spotlight";
-import { SparklesCore } from "@/components/ui/sparkles"
+import React from "react";
 import {motion} from "framer-motion";
 import {Brain, MessageSquare} from "lucide-react";
-import React from "react";
 import {useGSAP} from "@gsap/react";
 import gsap from "gsap";
-import {SplitText} from "gsap/all";
+import {CardSpotlight} from "@/components/ui/card-spotlight";
+import { SparklesCore } from "@/components/ui/sparkles"
 
 const products = [
   {

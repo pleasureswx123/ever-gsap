@@ -1,9 +1,9 @@
 import React from 'react';
 import { Network, Sparkles, Star, RefreshCw } from 'lucide-react';
-import { KnowledgeGraph } from './knowledge-graph';
 import {useGSAP} from "@gsap/react";
 import gsap from "gsap";
 import {SplitText} from "gsap/all";
+// import { KnowledgeGraph } from './knowledge-graph';
 
 export const GraphEnhancementSection = () => {
   useGSAP(() => {

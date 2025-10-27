@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-
+import { Graph } from '@antv/g6';
 
 export const KnowledgeGraph = ({ className = '' }) => {
   const containerRef = useRef(null);
@@ -11,7 +11,7 @@ export const KnowledgeGraph = ({ className = '' }) => {
 
     const initGraph = async () => {
       // 动态导入 G6
-      const { Graph } = await import('@antv/g6');
+      // const { Graph } = await import('@antv/g6');
 
       const container = containerRef.current;
       if (!container) return;

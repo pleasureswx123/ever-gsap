@@ -1,7 +1,5 @@
 import { useRef, useEffect } from "react";
 import ScrollIndicator from "./ScrollIndicator.jsx";
-import {useGSAP} from "@gsap/react";
-import gsap from "gsap";
 
 class Particle {
 	pos = {x: 0, y: 0}
