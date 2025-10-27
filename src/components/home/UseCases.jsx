@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Stethoscope, GraduationCap, ShoppingCart, Headphones, TrendingUp } from "lucide-react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 
 const useCases = [
   {
@@ -73,20 +75,71 @@ export default function UseCases() {
   const [activeCase, setActiveCase] = useState(useCases[0].id);
   const active = useCases.find((uc) => uc.id === activeCase) || useCases[0];
 
-  // useGSAP(() => {
-  //   const tl = gsap.timeline({
-  //     scrollTrigger: {
-  //       trigger: '#usecases',
-  //       start: 'top 20%',
-  //       end: 'bottom bottom',
-  //       // toggleActions: 'play pause reverse pause',
-  //       // pin: true,
-  //       scrub: true,
-  //       // markers: true,
-  //     },
-  //   });
-  //   // 在这里帮忙用gsap tl来合理的编排并实现动画
-  // });
+  useGSAP(() => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#usecases',
+        start: 'top 20%',
+        end: 'bottom bottom',
+        scrub: true,
+      },
+    });
+    
+    // 标题和描述动画
+    tl.fromTo(
+      '#usecases > div > div:first-child',
+      {
+        opacity: 0,
+        y: 20,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power2.out',
+      },
+      0
+    );
+    
+    // 标签按钮错开进入
+    const buttons = gsap.utils.toArray('#usecases button');
+    buttons.forEach((btn, i) => {
+      tl.fromTo(
+        btn,
+        {
+          opacity: 0,
+          scale: 0.8,
+          y: 10,
+        },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          duration: 0.6,
+          ease: 'back.out',
+        },
+        0.2 + i * 0.08
+      );
+    });
+    
+    // 内容区域动画
+    tl.fromTo(
+      '#usecases [class*="border"]',
+      {
+        opacity: 0,
+        y: 40,
+        scale: 0.95,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 1,
+        ease: 'power2.out',
+      },
+      0.6
+    );
+  });
   return (
     <section id="usecases" className="py-24 px-8 relative w-full min-h-dvh flex items-center grayscale">
       <div className="mx-auto container-custom max-w-5xl">

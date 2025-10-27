@@ -2,22 +2,112 @@ import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 
 export default function CTA() {
-  // useGSAP(() => {
-  //   const tl = gsap.timeline({
-  //     scrollTrigger: {
-  //       trigger: '#cta',
-  //       start: 'top 20%',
-  //       end: 'bottom bottom',
-  //       // toggleActions: 'play pause reverse pause',
-  //       // pin: true,
-  //       scrub: true,
-  //       // markers: true,
-  //     },
-  //   });
-  //   // 在这里帮忙用gsap tl来合理的编排并实现动画
-  // });
+  useGSAP(() => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#cta',
+        start: 'top 20%',
+        end: 'bottom bottom',
+        scrub: true,
+      },
+    });
+    
+    // 徽章动画
+    tl.fromTo(
+      '#cta [class*="Badge"]',
+      {
+        opacity: 0,
+        scale: 0.8,
+        y: -10,
+      },
+      {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 0.6,
+        ease: 'back.out',
+      },
+      0
+    );
+    
+    // 标题动画
+    tl.fromTo(
+      '#cta h2',
+      {
+        opacity: 0,
+        y: 30,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power2.out',
+      },
+      0.1
+    );
+    
+    // 描述文本动画
+    tl.fromTo(
+      '#cta p:first-of-type',
+      {
+        opacity: 0,
+        y: 20,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power2.out',
+      },
+      0.2
+    );
+    
+    // 按钮动画
+    const buttons = gsap.utils.toArray('#cta button');
+    buttons.forEach((btn, i) => {
+      tl.fromTo(
+        btn,
+        {
+          opacity: 0,
+          scale: 0.8,
+          y: 20,
+        },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          duration: 0.6,
+          ease: 'back.out',
+        },
+        0.3 + i * 0.1
+      );
+    });
+    
+    // 统计卡片动画
+    const stats = gsap.utils.toArray('#cta [class*="grid"] > div');
+    stats.forEach((stat, i) => {
+      tl.fromTo(
+        stat,
+        {
+          opacity: 0,
+          y: 30,
+          scale: 0.9,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.7,
+          ease: 'power2.out',
+        },
+        0.5 + i * 0.12
+      );
+    });
+  });
   return (
     <section id="cta" className="py-24 px-8 relative overflow-hidden min-h-dvh flex items-center grayscale">
       {/* Background Effects */}

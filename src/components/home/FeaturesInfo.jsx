@@ -1,6 +1,8 @@
 import {Zap, Cpu, Fingerprint, Pencil, Settings2, Sparkles, Shield, Code, Globe, TrendingUp, Lock} from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { FeatureCard } from '../ui/grid-feature-cards';
+import { FeatureCard } from '@/components/ui/grid-feature-cards';
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
 
 const features = [
   {
@@ -36,20 +38,37 @@ const features = [
 ];
 
 export default function FeaturesInfo() {
-  // useGSAP(() => {
-  //   const tl = gsap.timeline({
-  //     scrollTrigger: {
-  //       trigger: '#featuresinfo',
-  //       start: 'top 20%',
-  //       end: 'bottom bottom',
-  //       // toggleActions: 'play pause reverse pause',
-  //       // pin: true,
-  //       scrub: true,
-  //       // markers: true,
-  //     },
-  //   });
-  //   // 在这里帮忙用gsap tl来合理的编排并实现动画
-  // });
+  useGSAP(() => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#featuresinfo',
+        start: 'top 20%',
+        end: 'bottom bottom',
+        scrub: true,
+      },
+    });
+    
+    // 特性卡片动画
+    const cards = gsap.utils.toArray('#featuresinfo [class*="grid"] > div');
+    cards.forEach((card, i) => {
+      tl.fromTo(
+        card,
+        {
+          opacity: 0,
+          y: 50,
+          rotateX: 45,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          rotateX: 0,
+          duration: 1,
+          ease: 'power2.out',
+        },
+        i * 0.15
+      );
+    });
+  });
   return (
     <section id="featuresinfo" className="py-24 px-8 relative w-full min-h-dvh flex items-center">
       <div className="mx-auto container-custom max-w-5xl space-y-8 px-4">

@@ -1,10 +1,11 @@
-import React from "react";
-import {motion} from "framer-motion";
-import {Brain, MessageSquare} from "lucide-react";
-import {useGSAP} from "@gsap/react";
-import gsap from "gsap";
 import {CardSpotlight} from "@/components/ui/card-spotlight";
 import { SparklesCore } from "@/components/ui/sparkles"
+import {motion} from "framer-motion";
+import {Brain, MessageSquare} from "lucide-react";
+import React from "react";
+import {useGSAP} from "@gsap/react";
+import gsap from "gsap";
+import {SplitText} from "gsap/all";
 
 const products = [
   {
@@ -44,13 +45,64 @@ export default function Product() {
         trigger: '#products',
         start: 'top 20%',
         end: 'bottom bottom',
-        // toggleActions: 'play pause reverse pause',
-        // pin: true,
         scrub: true,
-        // markers: true,
       },
     });
-    // 在这里帮忙用gsap tl来合理的编排并实现动画
+    
+    // 标题动画
+    tl.fromTo(
+      '#products h2',
+      {
+        opacity: 0,
+        y: 30,
+        scale: 0.95,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.8,
+        ease: 'power2.out',
+      },
+      0
+    );
+    
+    // Sparkles 背景动画
+    tl.fromTo(
+      '#products [class*="h-40"]',
+      {
+        opacity: 0,
+        scale: 0.8,
+      },
+      {
+        opacity: 1,
+        scale: 1,
+        duration: 1,
+        ease: 'power2.out',
+      },
+      0.2
+    );
+    
+    // 产品卡片动画
+    const cards = gsap.utils.toArray('#products [class*="grid"] > div');
+    cards.forEach((card, i) => {
+      tl.fromTo(
+        card,
+        {
+          opacity: 0,
+          y: 60,
+          rotateY: -20,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          rotateY: 0,
+          duration: 1,
+          ease: 'power2.out',
+        },
+        0.4 + i * 0.2
+      );
+    });
   });
   return (
     <section id="products" className="py-24 px-8 relative w-full min-h-dvh flex items-center">
